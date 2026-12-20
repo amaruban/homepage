@@ -543,6 +543,9 @@ inst.addEventListener('click', e => { if (e.target === inst) inst.close(); else 
 inst.addEventListener('close', () => { if ($('#mailssok').classList.contains('on')) $('#openinst').focus({preventScroll:true}); });
 if (/^https:\/\//.test(DOWNLOAD_URL)) { const d = $('#dl'); d.href = DOWNLOAD_URL; d.textContent = '메일쏙 3.1 다운로드'; delete d.dataset.topic; const w = $('#windl'); w.href = DOWNLOAD_URL; delete w.dataset.topic; }
 document.addEventListener('click', e => { const a = e.target.closest('[data-topic]'); if (a) { $('#topic').value = a.dataset.topic; $('#done').hidden = true; $('#f').hidden = false; } });
+// 주소의 ?inquiry=값으로 문의 종류를 미리 고름 (메일쏙 앱의 [출시 알림 받기]는 ?inquiry=pro-launch#contact 로 엶)
+{ const q = new URLSearchParams(location.search).get('inquiry'), t = { 'pro-launch':'Pro 출시 알림 신청', 'pro-buy':'Pro 구매 문의', 'install':'설치 파일 문의', 'suggest':'업종별 프로그램 제안', 'support':'사용 문의·오류 신고' }[q];
+  if (t) { $('#topic').value = t; addEventListener('pageshow', () => { $('#topic').value = t; }); } }
 const body = () => `문의 종류: ${$('#topic').value}\n답장 받을 이메일: ${$('#em').value}\n\n${$('#tx').value}`;
 // 구글 스크립트 주소(https://script.google.com/macros/s/.../exec)를 넣으면 사이트에서 바로 보냄. 비어 있으면 방문자의 메일 프로그램을 엶
 const FORM_URL = 'https://script.google.com/macros/s/AKfycbxdooDkGU4hDp6oI6LR84yQlLQuihfwtIOPd8c70Nhy49ymTUHTaUhDfka4rXCWKcEv9g/exec';
