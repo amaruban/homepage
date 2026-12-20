@@ -221,7 +221,12 @@ window.SITE_EN = {
   "보내기": "Send",
   "뒤로": "Back",
   "답장을 보냈습니다": "Reply sent",
-  "예시라서 실제로 보내지는 않았습니다.": "This is a demo, so nothing was actually sent."
+  "예시라서 실제로 보내지는 않았습니다.": "This is a demo, so nothing was actually sent.",
+  "태그 글만 보고 있습니다.": "Showing only posts with this tag.",
+  "전체 보기": "Show all",
+  "이 태그가 붙은 글이 없습니다.": "No posts with this tag.",
+  "프로그램": "Program",
+  "프로그램별로 보기": "Filter by program"
  },
  "r": [
   [
