@@ -367,7 +367,13 @@ window.SITE_EN = {
   "중요 메일 3줄 요약": "3-line summaries of important mail",
   "긴 메일도 핵심만 빠르게": "The key points of long mail, fast",
   "※ 일부 서비스는 받은 메일만 연동됩니다 · 출시 일정과 기능은 변경될 수 있습니다": "※ Some services support received mail only · Launch date and features may change",
-  "Free와 Pro 비교": "Free vs Pro"
+  "Free와 Pro 비교": "Free vs Pro",
+  "관리자 로그인": "Admin login",
+  "내려받은 설치 파일을 실행하고 안내에 따라 설치합니다. 바탕화면 아이콘도 함께 만들어집니다.": "Run the installer you downloaded and follow the steps. A desktop icon is created as well.",
+  "설치 파일 내려받기": "Download installer",
+  "로그아웃": "Log out",
+  "관리자 로그인 중": "Signed in as admin",
+  "버전업데이트": "Version update"
  },
  "r": [
   [
