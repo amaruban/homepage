@@ -359,7 +359,7 @@ form.sf{display:flex;gap:20px;padding:0;background:none;border-radius:0;flex:0 1
 </section>
 
 <style>
-#write,#login,#version{background:var(--soft)}#login .ck input,#version .ck input{width:20px;min-height:20px;height:20px;accent-color:#c24205}#version .ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}.vf{display:grid;gap:16px}.drop{display:grid;justify-items:start;gap:8px;padding:22px;border:2px dashed light-dark(#d9a77f,#8a6048);border-radius:16px;background:light-dark(#fff8f1,#2a1d15)}.drop.over{border-color:#c24205;background:light-dark(#ffe9d6,#3a2618)}.drop b{font-size:18px}.drop p{margin:0;color:var(--mute);font-size:15px}.drop .fi{color:var(--ink);font-weight:700}.drop .fi:empty{display:none}.drop.bad .fi{color:light-dark(#b3261e,#ff9d94)}.vrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}#vu[readonly]{background:light-dark(#f5efe9,#2a1d15);color:var(--mute)}.vprog{display:grid;gap:6px}.vprog .bar{height:12px;border-radius:99px;background:light-dark(#f1e2d4,#3a2a1f);overflow:hidden}.vprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2746a,#c24205);transition:width .2s}.vprog span{font-size:15px;font-weight:700}#vmsg.ok{color:#16a34a;font-weight:700}@media(max-width:560px){.vrow{grid-template-columns:1fr}}.vcur{font-size:15px;line-height:1.6;color:var(--mute);margin-bottom:26px}#vhist:empty::after{content:"아직 없습니다.";display:block;padding-top:6px;font-size:15px;color:var(--mute)}.vcur b{display:block;font-size:22px;color:var(--ink)}#vhist li span{display:block;font-size:14px;color:var(--mute);white-space:pre-line}.wr{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:28px;align-items:start}.pap{background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,40px)}
+#write,#login,#version{background:var(--soft)}#login .ck input,#version .ck input{width:20px;min-height:20px;height:20px;accent-color:#c24205}#version .ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}.vf{display:grid;gap:16px}.drop{display:grid;justify-items:start;gap:8px;padding:22px;border:2px dashed light-dark(#d9a77f,#8a6048);border-radius:16px;background:light-dark(#fff8f1,#2a1d15)}.drop.over{border-color:#c24205;background:light-dark(#ffe9d6,#3a2618)}.drop b{font-size:18px}.drop p{margin:0;color:var(--mute);font-size:15px}.drop .fi{color:var(--ink);font-weight:700}.drop .fi:empty{display:none}.drop.bad .fi{color:light-dark(#b3261e,#ff9d94)}.vrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}#vu[readonly]{background:light-dark(#f5efe9,#2a1d15);color:var(--mute)}.vprog{display:grid;gap:6px}.vprog .bar{height:12px;border-radius:99px;background:light-dark(#f1e2d4,#3a2a1f);overflow:hidden}.vprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2746a,#c24205);transition:width .2s}.vprog span{font-size:15px;font-weight:700}.vsteps{display:flex;flex-wrap:wrap;gap:6px 0;margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.vsteps li+li::before{content:"→";margin:0 8px;color:var(--mute)}.vsteps li.on{color:#c24205;font-weight:800}.vsteps li.ok{color:#16a34a;font-weight:700}.vask{display:grid;gap:12px;padding:16px 18px;border-radius:14px;border:1.5px solid #e3a008;background:light-dark(#fff8e1,#33290f)}.vask p{margin:0;font-weight:700;line-height:1.6}.vask div{display:flex;gap:10px;flex-wrap:wrap}.vres{padding:14px 16px;border-radius:12px;background:light-dark(#f0fdf4,#12301d);font-size:14px;line-height:1.7;word-break:break-all}.vres code{font-size:13px}#vmsg{white-space:pre-line}#vmsg.ok{color:#16a34a;font-weight:700}@media(max-width:560px){.vrow{grid-template-columns:1fr}}.vcur{font-size:15px;line-height:1.6;color:var(--mute);margin-bottom:26px}#vhist:empty::after{content:"아직 없습니다.";display:block;padding-top:6px;font-size:15px;color:var(--mute)}.vcur b{display:block;font-size:22px;color:var(--ink)}#vhist li span{display:block;font-size:14px;color:var(--mute);white-space:pre-line}.wr{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:28px;align-items:start}.pap{background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,40px)}
 #write input,#write select,#write textarea{border:1px solid light-dark(#c9a98f,#7a5a48);border-radius:10px;background:var(--bg);min-height:46px;padding:8px 12px;font-size:16px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.meta .sm{margin-left:auto}.sm{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid light-dark(#c9a98f,#7a5a48);background:none;font-weight:600;font-size:15px}.sm:hover{background:var(--soft)}.sm.del{color:light-dark(#b3261e,#ff9d94)}
 #write .meta select,#write .meta input{width:auto}#write #wt{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;padding:22px 0 14px;margin-top:8px}#write #wb{width:100%;border:0;min-height:380px;padding:20px 0;font-size:17px;line-height:1.75;resize:vertical;display:block}
@@ -399,11 +399,14 @@ form.sf{display:flex;gap:20px;padding:0;background:none;border-radius:0;flex:0 1
         <b>설치 파일 올리기</b><p>MailSsok_Setup_3.3.exe 같은 설치 파일을 여기에 끌어다 놓으세요.</p><button class="sm" type="button" id="vpick">파일 선택</button><p class="fi" id="vfi"></p></div>
       <div class="vrow"><label for="vv">버전<input id="vv" placeholder="파일을 넣으면 자동으로 채워집니다" inputmode="decimal" autocomplete="off"></label>
       <label for="vd">출시일<input type="date" id="vd"></label></div>
-      <label for="vu">설치 파일 주소 (자동)<input id="vu" readonly tabindex="-1" placeholder="저장하면 자동으로 정해집니다"></label>
+      <label for="vu">설치 파일 주소 (자동, GitHub 배포)<input id="vu" readonly tabindex="-1" placeholder="저장하면 자동으로 정해집니다"></label>
       <label for="vn">변경 내용 (선택)<textarea id="vn" placeholder="한 줄에 하나씩 적어 주세요.&#10;예: 예약발송 기능 추가" maxlength="5000"></textarea></label>
       <label class="ck" for="vreq"><input type="checkbox" id="vreq">필수 업데이트 (사용자가 꼭 업데이트해야 하는 버전)</label>
       <label class="ck" for="vpost"><input type="checkbox" id="vpost" checked>업데이트 게시판에 안내 글도 올리기</label>
-      <div class="vprog" id="vprog" hidden><div class="bar"><i id="vbar"></i></div><span id="vpct">올리는 중… 0%</span></div>
+      <label class="ck" for="vtest"><input type="checkbox" id="vtest">시험으로만 올리기 (GitHub에 v3.3-test 같은 시험 배포로만 올리고, version.json과 게시판은 바꾸지 않음)</label>
+      <div class="vask" id="vask" hidden role="alertdialog" aria-labelledby="vaskt"><p id="vaskt"></p><div><button type="button" class="btn" id="vyes">파일 바꾸기</button><button type="button" class="sm" id="vno">취소</button></div></div>
+      <div class="vprog" id="vprog" hidden><ol class="vsteps" id="vsteps"><li>올리는 중</li><li>GitHub에서 합치는 중</li><li>완료</li></ol><div class="bar"><i id="vbar"></i></div><span id="vpct">올리는 중… 0%</span></div>
+      <div class="vres" id="vres" hidden></div>
       <div class="end"><p id="vmsg" role="status"></p><button class="btn" id="vsave">저장</button></div></form>
     <div class="mine"><h3>지금 홈페이지의 버전</h3><p id="vcur" class="vcur"></p><h3>지난 버전</h3><ul id="vhist"></ul></div>
   </div>
@@ -679,11 +682,10 @@ const open = on => { $('#wait').hidden = $('#lwait').hidden = $('#vwait').hidden
   $('#admin-in').hidden = on; $('#adst').hidden = $('#adout').hidden = $('#mver').hidden = $('#mout').hidden = !on;
   show(); if (on) drawVer(); if (on && !ready) { ready = true; edit(null); }
   if (!on && /^#(write|version)$/.test(location.hash)) location.replace('#login'); };
-// 버전업데이트 (관리자 전용): 설치 파일을 끌어다 놓고 [저장]하면
-// ① 파일을 저장소 download/ 폴더에 올리고 version.json과 함께 한 번에 반영 ② Releases에 vX.Y 배포 생성 ③ 실패하면 되돌림
-// version.json = { latest:{version,date,url,notes,required}, history:[이전 latest...] } → 홈페이지 표시·다운로드 버튼, 나중에 프로그램 자동 업데이트가 읽음
+// 버전업데이트 (관리자 전용): 설치 파일을 끌어다 놓고 [저장]하면 홈페이지가 조각으로 올리고, GitHub Actions(release.yml)가 합쳐서 Releases에 첨부함.
+// 첨부가 확인된 다음에만 version.json = { latest:{version,date,url,sha256,notes,required}, history:[이전 latest...] } 저장 → 홈페이지 표시·다운로드 버튼, 메일쏙 자동 업데이트가 읽음
 let vdata = null, vfile = null;
-const SITE = 'https://amarusoft.co.kr', VFILE = 'version.json', NAMEV = /^MailSsok_Setup_(\d+\.\d+(?:\.\d+)?)\.exe$/i, MAXB = 100*1024*1024;
+const SITE = 'https://amarusoft.co.kr', VFILE = 'version.json', NAMEV = /^MailSsok_Setup_(\d+\.\d+(?:\.\d+)?)\.exe$/i, MAXB = 200*1024*1024;
 const vcmp = (a,b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i]||0) - (y[i]||0); if (d) return Math.sign(d); } return 0; };
 const curV = () => vdata?.latest?.version || '3.1';
 const getVer = async () => { if (vdata) return vdata; try { if (store?.readFile) vdata = await store.readFile(VFILE); else if (extra._version) vdata = extra._version.data; else { const r = await fetch(VFILE+'?t='+Date.now(), {cache:'no-store'}); vdata = r.ok ? await r.json() : null; } } catch { vdata = null; } return vdata ||= { latest:null, history:[] }; };
@@ -691,15 +693,18 @@ const drawVer = async () => { const d = await getVer(), L = d.latest;
   $('#vcur').replaceChildren(...(L ? [el('b','',`메일쏙 ${L.version}${L.required ? ' (필수)' : ''}`), document.createTextNode(`출시일 ${day(L.date)} · ${L.url ? '설치 파일 연결됨' : '설치 파일 없음'}${L.sha256 ? ' · 지문(SHA-256) ' + L.sha256.slice(0,12) + '…' : ''}`)] : [el('b','','메일쏙 3.1'), document.createTextNode('아직 버전업데이트로 올린 적이 없습니다. 홈페이지에는 기본값 3.1이 보입니다.')]));
   $('#vhist').replaceChildren(...(d.history || []).filter(h => h.version !== L?.version).map(h => { const li = el('li'); li.append(el('b','',`${h.version} · ${day(h.date)}${h.required ? ' · 필수' : ''}`), el('span','',h.notes || '')); return li; }));
   if (!store?.release) { $('#vdrop').classList.add('bad'); $('#vfi').textContent = '설치 파일 올리기는 실제 홈페이지(amarusoft.co.kr)에서만 됩니다.'; $('#vsave').disabled = true; } checkV(); };
-const vurl = v => `${SITE}/download/MailSsok_Setup_${v}.exe`;
-const checkV = () => { const v = $('#vv').value.trim(); $('#vu').value = /^\d+\.\d+(\.\d+)?$/.test(v) ? vurl(v) : '';
-  if (v && /^\d+\.\d+(\.\d+)?$/.test(v) && vcmp(v, curV()) <= 0) { say('#vmsg', `이미 같은(더 높은) 버전이 있어요. 지금 홈페이지는 ${curV()}입니다.`, true); return false; }
-  if ($('#vmsg').classList.contains('bad') && /이미 같은/.test($('#vmsg').textContent)) say('#vmsg',''); return true; };
+const vurl = (v, test) => `https://github.com/${store?.repo || 'amaruban/homepage'}/releases/download/v${v}${test ? '-test' : ''}/MailSsok_Setup_${v}.exe`;
+const checkV = () => { const v = $('#vv').value.trim(), ok = /^\d+\.\d+(\.\d+)?$/.test(v), test = $('#vtest').checked; $('#vu').value = ok ? vurl(v, test) : '';
+  const old = /이미 더 높은|같은 버전이에요/.test($('#vmsg').textContent);
+  if (ok && !test && vcmp(v, curV()) < 0) { say('#vmsg', `이미 더 높은 버전(${curV()})이 있어요. 지금보다 높은 버전만 올릴 수 있습니다.`, true); return false; }
+  if (ok && !test && vcmp(v, curV()) === 0 && vdata?.latest) { say('#vmsg', `지금 홈페이지와 같은 버전이에요. [저장]하면 GitHub의 기존 파일을 바꿀지 먼저 물어봐요.`); return true; }
+  if (old) say('#vmsg',''); return true; };
+$('#vtest').addEventListener('change', () => { $('#vpost').disabled = $('#vtest').checked; checkV(); });
 const pickFile = f => { const box = $('#vdrop'); box.classList.remove('bad'); vfile = null;
   if (!f) return; const m = f.name.match(NAMEV);
   if (!/\.exe$/i.test(f.name)) { box.classList.add('bad'); return $('#vfi').textContent = `${f.name}: .exe 설치 파일만 올릴 수 있습니다.`; }
   if (!m) { box.classList.add('bad'); return $('#vfi').textContent = `${f.name}: 파일 이름을 MailSsok_Setup_3.3.exe 형식으로 바꿔 주세요.`; }
-  if (f.size > MAXB) { box.classList.add('bad'); return $('#vfi').textContent = `${f.name}: 100MB보다 큰 파일은 올릴 수 없습니다.`; }
+  if (f.size > MAXB) { box.classList.add('bad'); return $('#vfi').textContent = `${f.name}: 200MB보다 큰 파일은 올릴 수 없습니다.`; }
   vfile = f; $('#vfi').textContent = `✓ ${f.name} (${(f.size/1048576).toFixed(1)}MB)`; $('#vv').value = m[1]; $('#vd').value = today(); checkV(); };
 $('#vpick').onclick = () => $('#vfile').click();
 $('#vfile').onchange = e => pickFile(e.target.files[0]);
@@ -708,29 +713,49 @@ const drop = $('#vdrop');
 ['dragleave','drop'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => pickFile(e.dataTransfer.files[0]));
 $('#vv').addEventListener('input', checkV);
-const vwhy = err => err.status === 401 ? why(err) : err.status === 403 || err.status === 404 ? 'GitHub 키의 권한(Contents 읽기·쓰기)을 확인해 주세요.' : err.status === 422 ? '같은 버전의 배포가 이미 있거나 저장소가 바뀌었습니다. GitHub의 Releases를 확인한 뒤 다시 시도해 주세요.' : err.status >= 500 ? 'GitHub에 잠시 문제가 있습니다. 잠시 뒤 다시 [저장]을 눌러 주세요.' : err.step === '파일 읽기' || err.step === '파일 확인' ? '설치 파일을 읽지 못했습니다. 파일을 다시 넣어 주세요.' : '인터넷 연결을 확인한 뒤 다시 [저장]을 눌러 주세요.';
+const vwhy = err => err.status === 401 ? why(err)
+  : err.status === 403 || err.status === 404 ? 'GitHub 키(homepage-notice)의 권한이 부족하거나 저장소를 찾지 못했어요. GitHub › Settings › Developer settings › Fine-grained tokens › homepage-notice에서 Repository access에 homepage가 있는지, Repository permissions의 Contents가 Read and write인지 확인해 주세요.'
+  : err.actions ? 'GitHub Actions가 4분 동안 시작되지 않았어요. 저장소 Settings › Actions › General에서 Actions가 허용되어 있는지, .github/workflows/release.yml 파일이 main에 있는지 확인해 주세요.'
+  : err.timeout ? 'GitHub에서 합치는 데 너무 오래 걸려요. 저장소의 Actions 탭에서 진행 상황을 확인해 주세요.'
+  : err.merge ? 'GitHub Actions가 파일을 합치거나 확인하다가 멈췄어요.'
+  : err.status === 409 || err.status === 422 ? 'GitHub가 요청을 받아들이지 않았어요.'
+  : err.status >= 500 ? 'GitHub에 잠시 문제가 있어요.'
+  : err.step === '파일 확인' || err.step === '파일 읽기' ? '설치 파일을 읽지 못했어요. 파일을 다시 넣어 주세요.'
+  : err.ghMsg ? '' : '인터넷 연결을 확인해 주세요.';
 const step2 = (name, f) => f().catch(err => { err.step ||= name; throw err; });
-const prog = n => { $('#vprog').hidden = false; $('#vbar').style.width = n+'%'; $('#vpct').textContent = n >= 100 ? '완료 100%' : `올리는 중… ${Math.round(n)}%`; };
+const prog = (n, phase, sec) => { $('#vprog').hidden = false; $('#vbar').style.width = n + '%'; const k = n >= 100 ? 2 : phase === 'merge' ? 1 : 0;
+  document.querySelectorAll('#vsteps li').forEach((li, i) => { li.className = i < k ? 'ok' : i === k ? 'on' : ''; });
+  $('#vpct').textContent = n >= 100 ? '완료' : phase === 'check' ? '설치 파일 확인 중…' : phase === 'merge' ? `GitHub에서 합치는 중… ${sec ? sec + '초' : ''} (보통 1~3분, 이 화면을 닫지 마세요)` : `올리는 중… ${Math.round(n)}%`; };
+const vask = a => new Promise(ok => { $('#vaskt').textContent = `GitHub에 같은 배포(${a.tag})의 설치 파일이 이미 있어요${a.date ? ` (${day(a.date)} 올림, ${(a.size/1048576).toFixed(1)}MB)` : ''}. 새 파일로 바꿀까요?`;
+  $('#vask').hidden = false; $('#vyes').focus(); const end = v => { $('#vask').hidden = true; ok(v); }; $('#vyes').onclick = () => end(true); $('#vno').onclick = () => end(false); });
 $('#vf').onsubmit = async e => { e.preventDefault(); if (!store?.release) return;
-  const v = $('#vv').value.trim(), date = $('#vd').value, notes = $('#vn').value.trim(), required = $('#vreq').checked, post = $('#vpost').checked;
+  const v = $('#vv').value.trim(), date = $('#vd').value, notes = $('#vn').value.trim(), required = $('#vreq').checked, test = $('#vtest').checked, post = !test && $('#vpost').checked;
   if (!vfile) return say('#vmsg','설치 파일을 먼저 끌어다 놓아 주세요.', true);
   if (!/^\d+\.\d+(\.\d+)?$/.test(v)) return say('#vmsg','버전은 3.3처럼 숫자와 점으로 적어 주세요.', true);
   if (!date) return say('#vmsg','출시일을 골라 주세요.', true);
   vdata = null; await getVer(); if (!checkV()) return;
-  $('#vsave').disabled = true; say('#vmsg',''); prog(0);
-  let item;
-  try { // 설치 파일의 SHA-256 지문: 메일쏙은 받은 파일의 지문이 이 값과 같을 때만 업데이트를 실행함
+  $('#vsave').disabled = true; say('#vmsg',''); $('#vmsg').classList.remove('ok'); $('#vres').hidden = true; prog(1, 'check');
+  let item, saved = false;
+  try { // 설치 파일 전체의 SHA-256 지문: 메일쏙은 받은 파일의 지문이 이 값과 같을 때만 업데이트를 실행함
     const sha256 = await step2('파일 확인', async () => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await vfile.arrayBuffer()))].map(b => b.toString(16).padStart(2,'0')).join(''));
     if (!/^[0-9a-f]{64}$/.test(sha256)) throw Object.assign(new Error('sha'), {step:'파일 확인'});
-    item = { version:v, date, url:vurl(v), sha256, notes, required };
-    await store.release(vfile, item, prog);
-    vdata = null; await getVer();
-    if (post) { prog(97); const tag = tags().find(t => t.ko === '메일쏙');
-      try { await store.put({ id:'p'+Date.now(), date, cat:'업데이트', title:`메일쏙 ${v} 업데이트 안내`, body:(required ? '이번 버전은 꼭 업데이트해 주세요.\n\n' : '') + (notes ? notes.split('\n').map(x => x.trim()).filter(Boolean).map(x => '· '+x.replace(/^[-·*•]\s*/,'')).join('\n') + '\n\n' : '') + `설치 파일은 홈페이지 [제품안내 › 메일쏙]의 [Windows용 다운로드]에서 받을 수 있습니다.`, ...(tag ? {tags:[tag.id]} : {}) }); }
-      catch (err) { prog(100); window.applyVer?.(item); render(); drawVer(); return say('#vmsg', `${v} 배포는 완료했지만 업데이트 게시판 글은 올리지 못했습니다. 게시판에서 직접 써 주세요. (${why(err)})`, true); } }
-    prog(100); window.applyVer?.(item); render(); drawVer(); vfile = null; $('#vfi').textContent = ''; $('#vfile').value = ''; $('#vv').value = ''; $('#vn').value = ''; $('#vreq').checked = false; $('#vu').value = '';
-    say('#vmsg', post ? `${v} 배포 완료! 메일쏙 사용자에게 업데이트 안내가 나갑니다.` : `${v} 배포 완료! 홈페이지에 새 버전이 반영됩니다.`); $('#vmsg').classList.add('ok'); }
-  catch (err) { $('#vprog').hidden = true; say('#vmsg', `${err.step || '저장'} 단계에서 실패했습니다. ${err.undone ? '홈페이지는 이전 상태로 되돌렸습니다. ' : ''}${vwhy(err)}`, true); }
+    item = { version:v, date, url:'', sha256, notes, required };
+    item.url = await store.release(vfile, item, {onp:prog, ask:vask, test, fast:!!window.__vfast});
+    if (test) { prog(100); $('#vres').hidden = false; $('#vres').replaceChildren(el('b','','시험 배포 주소'), el('br'), Object.assign(el('a','',item.url), {href:item.url}), el('br'), el('b','','SHA-256 '), el('code','',sha256));
+      say('#vmsg', `시험 올리기 완료! GitHub가 합친 파일을 다시 내려받아 SHA-256이 같은 것까지 확인했어요.\nversion.json과 게시판은 바꾸지 않았어요. 시험 배포는 GitHub의 Releases에서 지워도 됩니다.`); $('#vmsg').classList.add('ok'); }
+    else {
+      await step2('version.json 저장', async () => { const prev = await store.readFile(VFILE) || {latest:null, history:[]};
+        await store.saveVer({ latest:item, history:[...(prev.latest ? [prev.latest] : []), ...(prev.history || [])].filter(h => h && h.version !== item.version).slice(0,50) }); });
+      saved = true; vdata = null; await getVer(); window.applyVer?.(item);
+      if (post) { const tag = tags().find(t => t.ko === '메일쏙');
+        try { await store.put({ id:'p'+Date.now(), date, cat:'업데이트', title:`메일쏙 ${v} 업데이트 안내`, body:(required ? '이번 버전은 꼭 업데이트해 주세요.\n\n' : '') + (notes ? notes.split('\n').map(x => x.trim()).filter(Boolean).map(x => '· '+x.replace(/^[-·*•]\s*/,'')).join('\n') + '\n\n' : '') + `설치 파일은 홈페이지 [제품안내 › 메일쏙]의 [Windows용 다운로드]에서 받을 수 있습니다.`, ...(tag ? {tags:[tag.id]} : {}) }); }
+        catch (err) { prog(100); render(); drawVer(); return say('#vmsg', `${v} 배포는 완료했지만 업데이트 게시판 글은 올리지 못했습니다. 게시판에서 직접 써 주세요. (${why(err)})`, true); } }
+      prog(100); render(); drawVer();
+      say('#vmsg', post ? `${v} 배포 완료! 메일쏙 사용자에게 업데이트 안내가 나갑니다.` : `${v} 배포 완료! 홈페이지에 새 버전이 반영됩니다.`); $('#vmsg').classList.add('ok'); }
+    vfile = null; $('#vfi').textContent = ''; $('#vfile').value = ''; $('#vv').value = ''; $('#vn').value = ''; $('#vreq').checked = false; $('#vu').value = ''; }
+  catch (err) { $('#vprog').hidden = true; $('#vask').hidden = true;
+    if (err.cancel) say('#vmsg', '올리기를 취소했어요. 아무것도 바뀌지 않았어요.');
+    else say('#vmsg', `[${err.step || '저장'}] 단계에서 실패했어요. ${vwhy(err)}${err.ghMsg ? `\nGitHub 오류 내용: ${err.ghMsg}${err.status ? ` (HTTP ${err.status})` : ''}` : err.status ? ` (HTTP ${err.status})` : ''}\n${saved ? '' : test ? '시험 배포라서 version.json은 바뀌지 않아요. ' : 'version.json은 바뀌지 않았어요. '}다시 [저장]을 누르면 올린 부분은 건너뛰고 이어서 합니다.`, true); }
   $('#vsave').disabled = false; };
 
 // 글쓰기: 태그 고르기 (넣지않기 / 태그 여러 개 / + 추가입력, 태그에서 우클릭·꾹 누르기 → 수정하기·삭제)
@@ -779,7 +804,8 @@ $('#tg').addEventListener('keydown', e => { if (e.key !== 'Escape') return; e.pr
 
 // GitHub 저장소에 저장
 const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/contents/${FILE}`, H = { Authorization:'Bearer '+tok, Accept:'application/vnd.github+json' }, furl = f => `https://api.github.com/repos/${repo}/contents/${f}`;
-  const call = async (u,o) => { const r = await fetch(u,{cache:'no-store',...o,headers:H}); if (!r.ok) throw Object.assign(new Error('github'),{status:r.status}); return r.json(); };
+  const ghErr = (status, t) => { let m = ''; try { const j = JSON.parse(t); m = [j.message, ...(j.errors || []).map(e => typeof e === 'string' ? e : (e.message || [e.resource, e.field, e.code].filter(Boolean).join(' ')))].filter(Boolean).join(' / '); } catch {} return Object.assign(new Error('github'), {status, ghMsg:m.slice(0,300)}); };
+  const call = async (u,o) => { const r = await fetch(u,{cache:'no-store',...o,headers:H}); if (!r.ok) throw ghErr(r.status, await r.text().catch(() => '')); return r.status === 204 ? null : r.json(); };
   const read = async () => { const j = await call(url+'?t='+Date.now()); const L = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')), c => c.charCodeAt(0)))); if (!Array.isArray(L)) throw new Error('format'); return { L, sha:j.sha }; };
   const write = async (f,msg) => { const {L,sha} = await read(), N = f(L), by = new TextEncoder().encode(JSON.stringify(N,null,2)+'\n'); let s = ''; by.forEach(c => s += String.fromCharCode(c)); await call(url,{method:'PUT',body:JSON.stringify({message:msg,content:btoa(s),sha})}); base = N; };
   const dec = c => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,'')), x => x.charCodeAt(0))));
@@ -790,27 +816,59 @@ const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/con
   const step = (name, f) => f().catch(err => { err.step ||= name; throw err; });
   const b64 = f => new Promise((ok,no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(Object.assign(new Error('read'),{step:'파일 읽기'})); r.readAsDataURL(f); });
   const upBlob = (content, onp) => new Promise((ok,no) => { const x = new XMLHttpRequest(); x.open('POST', `https://api.github.com/repos/${repo}/git/blobs`); for (const k in H) x.setRequestHeader(k, H[k]); x.setRequestHeader('Content-Type','application/json');
-    x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total); x.onload = () => x.status < 300 ? ok(JSON.parse(x.responseText)) : no(Object.assign(new Error('github'),{status:x.status}));
+    x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total); x.onload = () => x.status < 300 ? ok(JSON.parse(x.responseText)) : no(ghErr(x.status, x.responseText));
     x.onerror = () => no(new Error('net')); x.send(JSON.stringify({content, encoding:'base64'})); });
-  // 설치 파일 + version.json을 커밋 하나로 main에 반영 → 배포(Releases) 생성 → 배포가 실패하면 커밋을 되돌림
-  const release = async (file, item, onp) => {
-    onp(2); const data = await b64(file); onp(10);
-    const blob = await step('설치 파일 올리기', () => upBlob(data, f => onp(10 + f*65))); onp(76);
-    const path = `download/MailSsok_Setup_${item.version}.exe`;
-    let prev = null, head;
-    const commit = async (files, msg) => { for (let i = 0; i < 2; i++) { const ref = await api('git/ref/heads/main'); head = ref.object.sha; const c = await api('git/commits/'+head);
-        const tree = await api('git/trees', {body:{base_tree:c.tree.sha, tree:files(await readFile(VFILE))}}); const n = await api('git/commits', {body:{message:msg, tree:tree.sha, parents:[head]}});
-        try { await api('git/refs/heads/main', {method:'PATCH', body:{sha:n.sha, force:false}}); return n.sha; } catch (err) { if (err.status !== 422 || i) throw err; } } };
-    const sha = await step('홈페이지 반영', () => commit(old => { prev = old || {latest:null, history:[]}; const next = {latest:item, history:[...(prev.latest ? [prev.latest] : []), ...(prev.history || [])].filter(h => h.version !== item.version).slice(0,50)};
-      return [{path, mode:'100644', type:'blob', sha:blob.sha}, {path:VFILE, mode:'100644', type:'blob', content:JSON.stringify(next,null,2)+'\n'}]; }, `메일쏙 ${item.version} 배포`)); onp(88);
-    try { await step('배포(Releases) 만들기', () => api('releases', {body:{tag_name:'v'+item.version, target_commitish:sha, name:'메일쏙 '+item.version, body:(item.required ? '**필수 업데이트**\n\n' : '') + (item.notes ? item.notes + '\n\n' : '') + '다운로드: ' + item.url + '\n\nSHA-256: `' + item.sha256 + '`', draft:false, prerelease:false}})); }
-    catch (err) { // 반쯤 만들어진 배포·태그를 지우고, 홈페이지를 이전 상태로 되돌림
-      try { const r = await api('releases/tags/v'+item.version); await api('releases/'+r.id, {method:'DELETE'}); } catch {}
-      try { await api('git/refs/tags/v'+item.version, {method:'DELETE'}); } catch {}
-      try { await commit(() => [{path, mode:'100644', type:'blob', sha:null}, {path:VFILE, mode:'100644', type:'blob', content:JSON.stringify(prev,null,2)+'\n'}], `메일쏙 ${item.version} 배포 취소`); err.undone = true; } catch {}
-      throw err; }
-    onp(95); };
-  return { done:'발행했습니다. 방문자에게는 보통 몇 분 안에 보입니다.', read, readFile, saveVer, release, put:p => write(L => [p,...L.filter(x => x.id!==p.id)], '게시글: '+p.title), del:id => write(L => L.filter(x => x.id!==id), '게시글 삭제'),
+  // 설치 파일 배포: ① 10MB 조각을 upload/vX.Y 브랜치에 올림(main에는 exe를 넣지 않음) ② manifest.json을 올리면 GitHub Actions(release.yml)가
+  // 조각을 합치고 SHA-256을 확인한 뒤 Releases의 vX.Y에 첨부 ③ 첨부가 확인되면 브랜치를 지움. 실패하면 브랜치를 남겨 다음 [저장] 때 이어서 함
+  const PART = 10*1024*1024, UP = 'release-upload', sleep = ms => new Promise(r => setTimeout(r, ms));
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+  const gitSha = async buf => { const h = new TextEncoder().encode(`blob ${buf.byteLength}\0`), all = new Uint8Array(h.length + buf.byteLength); all.set(h); all.set(new Uint8Array(buf), h.length); return hex(await crypto.subtle.digest('SHA-1', all)); };
+  const at = (path, br) => `contents/${path}?ref=${encodeURIComponent(br)}&t=${Date.now()}`;
+  const fileAt = async (path, br) => { try { return dec((await api(at(path, br))).content); } catch (err) { if (err.status === 404) return null; throw err; } };
+  const findRel = async tag => { try { return await api('releases/tags/' + encodeURIComponent(tag)); } catch (err) { if (err.status === 404) return null; throw err; } };
+  const asset = (rel, name) => rel?.assets?.find(x => x.name === name);
+  const good = (a, file, sha) => a && a.state === 'uploaded' && a.size === file.size && (!a.digest || a.digest === 'sha256:' + sha);
+  const commitTo = async (br, tree, msg) => { const head = (await api('git/ref/heads/' + br)).object.sha, c = await api('git/commits/' + head);
+    const t = await api('git/trees', {body:{base_tree:c.tree.sha, tree}}), n = await api('git/commits', {body:{message:msg, tree:t.sha, parents:[head]}});
+    await api('git/refs/heads/' + br, {method:'PATCH', body:{sha:n.sha, force:false}}); return n.sha; };
+  const dlUrl = (tag, name) => `https://github.com/${repo}/releases/download/${tag}/${name}`;
+  const release = async (file, item, {onp, ask, test, fast}) => {
+    const tag = 'v' + item.version + (test ? '-test' : ''), name = `MailSsok_Setup_${item.version}.exe`, br = 'upload/' + tag;
+    const rel = await step('기존 배포 확인', () => findRel(tag)), old = asset(rel, name);
+    if (!good(old, file, item.sha256)) {
+      if (old && !await ask({tag, size:old.size, date:(old.updated_at || '').slice(0,10)})) throw Object.assign(new Error('cancel'), {cancel:true});
+      // 1) 임시 브랜치 (있으면 이어서)
+      await step('임시 브랜치 만들기', async () => { try { await api('git/ref/heads/' + br); } catch (err) { if (err.status !== 404) throw err;
+        await api('git/refs', {body:{ref:'refs/heads/' + br, sha:(await api('git/ref/heads/main')).object.sha}}); } });
+      const have = {}; await step('올린 조각 확인', async () => { try { for (const f of await api(at(UP, br))) have[f.name] = f.sha; } catch (err) { if (err.status !== 404) throw err; } });
+      // 2) 조각 올리기 (이미 같은 조각이 있으면 건너뜀)
+      const n = Math.ceil(file.size / PART), parts = [];
+      for (let i = 0; i < n; i++) { const p = 'part-' + String(i + 1).padStart(3, '0'), piece = file.slice(i*PART, Math.min(file.size, (i+1)*PART)); parts.push(p);
+        const base = 2 + 78*i/n, span = 78/n;
+        if (have[p] === await gitSha(await piece.arrayBuffer())) { onp(base + span); continue; }
+        const blob = await step(`조각 올리기 (${i+1}/${n})`, async () => upBlob(await b64(piece), f => onp(base + span*0.95*f)));
+        await step(`조각 올리기 (${i+1}/${n})`, () => commitTo(br, [{path:`${UP}/${p}`, mode:'100644', type:'blob', sha:blob.sha}], `설치 파일 조각 ${i+1}/${n}`)); onp(base + span); }
+      // 3) 목록(manifest)을 올리면 GitHub Actions가 시작됨
+      const attempt = String(Date.now());
+      const manifest = {tag, name, version:item.version, sha256:item.sha256, size:file.size, parts, notes:item.notes, required:item.required, test:!!test, attempt};
+      await step('GitHub에 합치기 요청', () => commitTo(br, [{path:`${UP}/manifest.json`, mode:'100644', type:'blob', content:JSON.stringify(manifest, null, 2) + '\n'}], `메일쏙 ${item.version} 합치기 요청`));
+      // 4) 결과 기다리기
+      onp(82, 'merge'); const t0 = Date.now(); let seen = false;
+      for (;;) { await sleep(fast ? 50 : 5000); const sec = Math.round((Date.now() - t0) / 1000);
+        const st = await step('GitHub에서 합치기', () => fileAt(`${UP}/status.json`, br));
+        if (st?.attempt === attempt) { seen = true;
+          if (st.state === 'failed') throw Object.assign(new Error('merge'), {step:'GitHub에서 합치기', merge:true, ghMsg:st.message});
+          if (st.state === 'done') break; }
+        onp(Math.min(97, 82 + sec/12), 'merge', sec);
+        if (!seen && sec > 240) throw Object.assign(new Error('actions'), {step:'GitHub에서 합치기', actions:true});
+        if (sec > 1500) throw Object.assign(new Error('timeout'), {step:'GitHub에서 합치기', timeout:true}); }
+      const a = asset(await step('배포 파일 확인', () => findRel(tag)), name);
+      if (!good(a, file, item.sha256)) throw Object.assign(new Error('asset'), {step:'배포 파일 확인', ghMsg:a ? `배포에 있는 파일이 올린 파일과 다릅니다 (${a.size} bytes${a.digest ? ', ' + a.digest : ''}).` : '배포에서 설치 파일을 찾지 못했습니다.'});
+    }
+    // 5) 임시 브랜치 지우기 (실패해도 배포에는 영향 없음)
+    try { await api('git/refs/heads/' + br, {method:'DELETE'}); } catch {}
+    return dlUrl(tag, name); };
+  return { done:'발행했습니다. 방문자에게는 보통 몇 분 안에 보입니다.', repo, read, readFile, saveVer, release, put:p => write(L => [p,...L.filter(x => x.id!==p.id)], '게시글: '+p.title), del:id => write(L => L.filter(x => x.id!==id), '게시글 삭제'),
     tags:(op,strip,msg) => write(L => { const T = op(tagsOf(L)); return [...L.filter(x => !(x && x.id===TID)).map(p => strip && Array.isArray(p.tags) && p.tags.includes(strip) ? {...p, tags:p.tags.filter(x => x!==strip)} : p), {id:TID, tags:T}]; }, msg) }; };
 const login = async (repo,tok) => { const s = gh(repo,tok); base = (await s.read()).L; store = s; vdata = null; render(); open(true); };
 $('#kf').onsubmit = async e => { e.preventDefault(); const repo = $('#repo').value.trim(), tok = $('#tok').value.trim(); say('#lmsg','확인하고 있습니다.');
