@@ -1,0 +1,106 @@
+# 메일쏙 설치 파일 배포
+# 홈페이지 [버전업데이트]가 설치 파일을 10MB 조각으로 나눠 upload/vX.Y 브랜치에 올리고
+# 마지막에 release-upload/manifest.json을 올리면 이 작업이 시작됩니다.
+# 조각을 합치고 → SHA-256을 확인하고 → Releases의 vX.Y 배포에 MailSsok_Setup_X.Y.exe를 첨부하고
+# → 다시 내려받아 SHA-256을 한 번 더 확인합니다. 진행 상태는 release-upload/status.json에 적습니다.
+name: 메일쏙 설치 파일 배포
+
+on:
+  push:
+    branches: ['upload/**']
+    paths: ['release-upload/manifest.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 조각 합치기 · SHA-256 확인 · 배포에 첨부
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          D=release-upload
+          M=$D/manifest.json
+          ATTEMPT=$(jq -r '.attempt // ""' "$M")
+
+          status() { # 홈페이지가 읽는 진행 상태
+            jq -n --arg s "$1" --arg m "${2:-}" --arg a "$ATTEMPT" --arg h "${3:-}" \
+              '{state:$s, message:$m, attempt:$a, sha256:$h, at:(now|todate)}' > "$D/status.json"
+            git add "$D/status.json"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "배포 상태: $1" || true
+            git push -q origin "HEAD:refs/heads/$BRANCH" || true
+          }
+          fail() { trap - ERR; status failed "$1"; echo "::error::$1"; exit 1; }
+          trap 'fail "GitHub Actions 작업 중 오류가 났습니다 (줄 $LINENO). 저장소의 Actions 기록을 확인해 주세요."' ERR
+
+          TAG=$(jq -r '.tag // ""' "$M")
+          NAME=$(jq -r '.name // ""' "$M")
+          VERSION=$(jq -r '.version // ""' "$M")
+          SHA=$(jq -r '.sha256 // ""' "$M")
+          SIZE=$(jq -r '.size // 0' "$M")
+          TEST=$(jq -r '.test // false' "$M")
+
+          [[ "$ATTEMPT" =~ ^[0-9]{6,20}$ ]] || fail "manifest.json의 attempt 값이 올바르지 않습니다."
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || fail "버전이 올바르지 않습니다: $VERSION"
+          [[ "$TAG" == "v$VERSION" || "$TAG" == "v$VERSION-test" ]] || fail "배포 이름이 올바르지 않습니다: $TAG"
+          [[ "$BRANCH" == "upload/$TAG" ]] || fail "브랜치 이름이 배포 이름과 맞지 않습니다: $BRANCH"
+          [[ "$NAME" == "MailSsok_Setup_$VERSION.exe" ]] || fail "파일 이름이 올바르지 않습니다: $NAME"
+          [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || fail "SHA-256 값이 올바르지 않습니다."
+          [[ "$SIZE" =~ ^[0-9]+$ && "$SIZE" -gt 0 ]] || fail "파일 크기가 올바르지 않습니다."
+
+          status running
+          mkdir -p dist
+          OUT="dist/$NAME"
+          : > "$OUT"
+          N=0
+          while IFS= read -r P; do
+            [[ "$P" =~ ^part-[0-9]{3}$ ]] || fail "조각 이름이 올바르지 않습니다: $P"
+            [[ -f "$D/$P" ]] || fail "조각 $P 이(가) 없습니다. 다시 [저장]해 주세요."
+            cat "$D/$P" >> "$OUT"; N=$((N+1))
+          done < <(jq -r '.parts[]' "$M")
+          [[ $N -gt 0 ]] || fail "조각 목록이 비어 있습니다."
+
+          GOT_SIZE=$(stat -c %s "$OUT")
+          [[ "$GOT_SIZE" == "$SIZE" ]] || fail "합친 파일 크기가 다릅니다 (올린 파일 $SIZE, 합친 파일 $GOT_SIZE). 다시 [저장]해 주세요."
+          GOT=$(sha256sum "$OUT" | cut -d' ' -f1)
+          [[ "$GOT" == "$SHA" ]] || fail "합친 파일의 SHA-256이 다릅니다. 다시 [저장]해 주세요."
+
+          {
+            if [[ "$TEST" == "true" ]]; then echo "시험으로 올린 배포입니다. 메일쏙 사용자에게는 안내되지 않습니다."; echo; fi
+            if [[ "$(jq -r '.required // false' "$M")" == "true" ]]; then echo "**필수 업데이트**"; echo; fi
+            NOTES=$(jq -r '.notes // ""' "$M")
+            if [[ -n "$NOTES" ]]; then printf '%s\n\n' "$NOTES"; fi
+            echo "SHA-256: \`$SHA\`"
+          } > notes.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT" --clobber
+            gh release edit "$TAG" --notes-file notes.md
+          else
+            TITLE="메일쏙 $VERSION"; EXTRA=()
+            if [[ "$TEST" == "true" ]]; then TITLE="$TITLE (시험)"; EXTRA=(--prerelease); fi
+            gh release create "$TAG" "$OUT" --title "$TITLE" --notes-file notes.md --target main "${EXTRA[@]}"
+          fi
+
+          # 실제로 내려받아 한 번 더 확인
+          rm -rf verify
+          gh release download "$TAG" --pattern "$NAME" --dir verify
+          DL=$(sha256sum "verify/$NAME" | cut -d' ' -f1)
+          [[ "$DL" == "$SHA" ]] || fail "배포에서 내려받은 파일의 SHA-256이 다릅니다."
+
+          status done "" "$SHA"
+          echo "배포 완료: $TAG / $NAME / $SHA"
