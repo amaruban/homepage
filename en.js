@@ -373,7 +373,11 @@ window.SITE_EN = {
   "설치 파일 내려받기": "Download installer",
   "로그아웃": "Log out",
   "관리자 로그인 중": "Signed in as admin",
-  "버전업데이트": "Version update"
+  "버전업데이트": "Version update",
+  "Microsoft Store 출시 준비 중": "Coming soon to Microsoft Store",
+  "Microsoft Store에서 받기": "Get it from Microsoft Store",
+  "출시 준비 중": "Coming soon",
+  "Microsoft Store에서 출시 예정이에요": "Coming soon to Microsoft Store"
  },
  "r": [
   [
