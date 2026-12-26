@@ -1,11 +1,20 @@
 {
   "latest": {
-    "version": "3.4",
-    "date": "2026-12-23",
-    "url": "https://github.com/amaruban/homepage/releases/download/v3.4/MailSsok_Setup_3.4.exe",
-    "sha256": "09261bb99d12152dfda034b3bed35f0ecf787067a9e2e828283efdf5c6c9585b",
-    "notes": "V 3.4 변경사항\n- 글꼴색과 크기, 디자인 변경\n- 알림창카드 매끄럽게 조정",
-    "required": true
+    "version": "3.5",
+    "date": "2026-12-26",
+    "url": "https://github.com/amaruban/homepage/releases/download/v3.5/MailSsok_Setup_3.5.exe",
+    "sha256": "829a52248b106d3bb90b10aecd7950cba8e7f2e6169dca9a540026854d4b352a",
+    "notes": "",
+    "required": false
   },
-  "history": []
+  "history": [
+    {
+      "version": "3.4",
+      "date": "2026-12-23",
+      "url": "https://github.com/amaruban/homepage/releases/download/v3.4/MailSsok_Setup_3.4.exe",
+      "sha256": "09261bb99d12152dfda034b3bed35f0ecf787067a9e2e828283efdf5c6c9585b",
+      "notes": "V 3.4 변경사항\n- 글꼴색과 크기, 디자인 변경\n- 알림창카드 매끄럽게 조정",
+      "required": true
+    }
+  ]
 }
