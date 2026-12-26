@@ -293,7 +293,7 @@ table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:20p
     <div><span class="soon">COMING SOON</span>
       <h2 class="pname"><b>메일쏙</b><span>Pro</span></h2>
       <p class="pcopy">메일 계정이 <em>몇 개든</em>,<br>알림은 <em>한 곳에서 쏙!</em></p>
-      <a class="pbtn" href="#contact" data-topic="Pro 출시 알림 신청">출시 알림 받기 <span aria-hidden="true">›</span></a></div>
+      <a class="pbtn" href="#contact" data-topic="플러스 출시 알림 신청">출시 알림 받기 <span aria-hidden="true">›</span></a></div>
     <div class="pcard"><h3>주요 메일 계정 지원 <span class="ptag">메일마다 계정 여러 개</span><span class="pnew">새로 추가</span></h3>
       <ul class="chips"><li>네이버</li><li>카카오</li><li>Gmail</li><li class="n">하이웍스</li><li class="n">Microsoft</li><li class="n">네이트</li><li class="n">메일플러그</li><li class="n">iCloud</li><li class="n">다우오피스</li><li class="cm">+ 회사 메일(IMAP·POP3)도 연결</li></ul>
       <p class="multi"><b>같은 메일도 여러 계정</b><span>예) 네이버 2개 + Gmail 3개</span></p></div>
@@ -434,7 +434,7 @@ footer{padding:36px max(5vw,16px) 44px;background:#24150c;color:#e8d3c2;font-siz
 </style>
 <section class="band view" id="contact"><div class="w ct">
   <div><h2>문의하기</h2><p>사용 중 불편한 점, 오류, 구매 문의, 출시 알림 신청을 받습니다. 양식에 적어 바로 보내거나 아래 주소로 이메일을 보내 주세요.</p><a class="adr" href="mailto:contact@amarusoft.co.kr">contact@amarusoft.co.kr</a></div>
-  <div id="fbox"><form id="f"><label for="topic">문의 종류<select id="topic"><option value="Pro 출시 알림 신청">Pro 출시 알림 신청</option><option value="Pro 구매 문의">Pro 구매 문의</option><option value="설치 파일 문의">설치 파일 문의</option><option value="업종별 프로그램 제안">업종별 프로그램 제안</option><option value="사용 문의·오류 신고">사용 문의·오류 신고</option></select></label>
+  <div id="fbox"><form id="f"><label for="topic">문의 종류<select id="topic"><option value="플러스 출시 알림 신청">플러스 출시 알림 신청</option><option value="Pro 구매 문의">Pro 구매 문의</option><option value="설치 파일 문의">설치 파일 문의</option><option value="업종별 프로그램 제안">업종별 프로그램 제안</option><option value="사용 문의·오류 신고">사용 문의·오류 신고</option></select></label>
     <label for="em">답장 받을 이메일<input id="em" type="email" required autocomplete="email" maxlength="200" placeholder="name@example.com"></label>
     <label for="tx">내용<textarea id="tx" maxlength="5000"></textarea></label>
     <div class="hp" aria-hidden="true"><label>비워 두세요<input id="hp" tabindex="-1" autocomplete="off"></label></div>
@@ -917,7 +917,7 @@ const text = n => { if (n.data === n.__en || n.parentElement?.closest(SKIP)) ret
 const attrs = e => { if (e.closest(SKIP)) return; for (const a of ATTR) { const v = e.getAttribute(a); if (!v || e.__at?.[a]?.[1] === v) continue; const x = tr(v); if (x !== null) { (e.__at ||= {})[a] = [v,x]; e.setAttribute(a,x); } } };
 const walk = (n,f,g) => { if (n.nodeType === 3) return f(n); if (n.nodeType !== 1) return; g(n); const w = document.createTreeWalker(n, 5); while (w.nextNode()) w.currentNode.nodeType === 3 ? f(w.currentNode) : g(w.currentNode); };
 const ob = new MutationObserver(L => { for (const m of L) { if (m.type === 'childList') m.addedNodes.forEach(n => n.isConnected && walk(n,text,attrs)); else if (m.type === 'characterData') text(m.target); else attrs(m.target); } });
-const load = () => E ? Promise.resolve() : new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'en.js?v=12'; s.onload = () => { E = window.SITE_EN; rules = E.r.map(([a,b]) => [new RegExp(a),b]); E ? ok() : no(); }; s.onerror = no; document.head.append(s); });
+const load = () => E ? Promise.resolve() : new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'en.js?v=13'; s.onload = () => { E = window.SITE_EN; rules = E.r.map(([a,b]) => [new RegExp(a),b]); E ? ok() : no(); }; s.onerror = no; document.head.append(s); });
 const set = async (l, save) => {
   if (l === 'en') { try { await load(); } catch { root.classList.remove('lw'); return; } }
   if ((l === 'en') !== on) { on = l === 'en'; root.lang = l; ob.disconnect();

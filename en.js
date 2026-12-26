@@ -377,7 +377,8 @@ window.SITE_EN = {
   "Microsoft Store 출시 준비 중": "Coming soon to Microsoft Store",
   "Microsoft Store에서 받기": "Get it from Microsoft Store",
   "출시 준비 중": "Coming soon",
-  "Microsoft Store에서 출시 예정이에요": "Coming soon to Microsoft Store"
+  "Microsoft Store에서 출시 예정이에요": "Coming soon to Microsoft Store",
+  "플러스 출시 알림 신청": "Notify me about Plus"
  },
  "r": [
   [
