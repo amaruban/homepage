@@ -1,13 +1,21 @@
 {
   "latest": {
-    "version": "3.5",
-    "date": "2026-12-26",
-    "url": "https://github.com/amaruban/homepage/releases/download/v3.5/MailSsok_Setup_3.5.exe",
-    "sha256": "829a52248b106d3bb90b10aecd7950cba8e7f2e6169dca9a540026854d4b352a",
-    "notes": "",
-    "required": false
+    "version": "3.7",
+    "date": "2026-12-27",
+    "url": "https://github.com/amaruban/homepage/releases/download/v3.7/MailSsok_Setup_3.7.exe",
+    "sha256": "ac87c9819a1f697a6bc248edb237f8a94e6f1bacb2a5c33c9e38c54a0be12078",
+    "notes": "스포트라이트 안내 확장\n광고배너 교체\n오류 및 버그 잡기",
+    "required": true
   },
   "history": [
+    {
+      "version": "3.5",
+      "date": "2026-12-26",
+      "url": "https://github.com/amaruban/homepage/releases/download/v3.5/MailSsok_Setup_3.5.exe",
+      "sha256": "829a52248b106d3bb90b10aecd7950cba8e7f2e6169dca9a540026854d4b352a",
+      "notes": "",
+      "required": false
+    },
     {
       "version": "3.4",
       "date": "2026-12-23",
