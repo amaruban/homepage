@@ -429,7 +429,7 @@ form.sf{display:flex;gap:20px;padding:0;background:none;border-radius:0;flex:0 1
 <section class="band view" id="login"><div class="w">
   <div class="nh"><h2>관리자 로그인</h2></div>
   <p class="lead" id="lwait">로그인 상태를 확인하고 있습니다.</p>
-  <div class="key pap" id="lin" hidden><p><b>관리자로 로그인되어 있습니다.</b> 맨 위 메뉴의 게시판에서 글을 쓰고, 버전업데이트에서 새 버전을 올릴 수 있습니다.</p><div><a class="btn" href="#top">관리자 홈으로</a></div></div>
+  <div class="key pap" id="lin" hidden><p><b>관리자로 로그인되어 있습니다.</b> 맨 위 메뉴의 게시판에서 글을 쓸 수 있습니다. 버전업데이트는 지금 잠겨 있습니다.</p><div><a class="btn" href="#top">관리자 홈으로</a></div></div>
   <p class="lead" id="lclaude" hidden>이 미리보기에서는 Claude 계정 주인이 자동으로 관리자로 로그인됩니다.</p>
   <form class="pap key" id="kf" hidden>
     <p class="mute">GitHub에서 만든 키로 로그인합니다. 키는 이 브라우저에서 GitHub로만 전송됩니다.</p>
@@ -473,6 +473,7 @@ form.sf{display:flex;gap:20px;padding:0;background:none;border-radius:0;flex:0 1
   <div class="nh"><h2>버전업데이트</h2></div>
   <p class="lead" id="vwait">관리자 로그인을 확인하고 있습니다.</p>
   <div class="wr" id="vbox" hidden>
+    <div class="pap" id="vlock" hidden><p><b>버전업데이트는 지금 잠겨 있습니다.</b></p><p>메일쏙은 Microsoft Store에서만 배포할 예정이라, 홈페이지에서는 설치 파일을 올릴 수 없습니다.</p></div>
     <form class="pap vf" id="vf" novalidate>
       <div class="drop" id="vdrop"><input type="file" id="vfile" accept=".exe" class="hp" tabindex="-1">
         <b>설치 파일 올리기</b><p>MailSsok_Setup_3.3.exe 같은 설치 파일을 여기에 끌어다 놓으세요.</p><button class="sm" type="button" id="vpick">파일 선택</button><p class="fi" id="vfi"></p></div>
@@ -896,6 +897,8 @@ const drawVer = async () => { const d = await getVer(), L = d.latest;
   if (!store?.release) { $('#vdrop').classList.add('bad'); $('#vfi').textContent = '설치 파일 올리기는 실제 홈페이지(amarusoft.co.kr)에서만 됩니다.'; $('#vsave').disabled = true; } checkV(); };
 // 다운로드를 막아 둔 동안: 설치 파일은 Releases의 초안으로만 올리고 version.json은 바꾸지 않음 (받을 수 없는 파일을 메일쏙 사용자에게 안내하지 않도록)
 const HIDE = !window.dlOpen;
+// 버전업데이트 잠금: Microsoft Store에서만 배포하는 동안 true. 다시 쓰려면 false로 바꿈
+const VER_LOCK = true; if (VER_LOCK) { $('#vlock').hidden = false; $('#vf').hidden = true; $('#vf').style.display = 'none'; }
 const vurl = (v, test) => HIDE ? '비공개(초안)로 올라갑니다. 대표님만 볼 수 있어요' : `https://github.com/${store?.repo || 'amaruban/homepage'}/releases/download/v${v}${test ? '-test' : ''}/MailSsok_Setup_${v}.exe`;
 const checkV = () => { const v = $('#vv').value.trim(), ok = /^\d+\.\d+(\.\d+)?$/.test(v), test = $('#vtest').checked; $('#vu').value = ok ? vurl(v, test) : '';
   const old = /이미 더 높은|같은 버전이에요/.test($('#vmsg').textContent);
@@ -931,7 +934,7 @@ const prog = (n, phase, sec) => { $('#vprog').hidden = false; $('#vbar').style.w
   $('#vpct').textContent = n >= 100 ? '완료' : phase === 'check' ? '설치 파일 확인 중…' : phase === 'merge' ? `GitHub에서 합치는 중… ${sec ? sec + '초' : ''} (보통 1~3분, 이 화면을 닫지 마세요)` : `올리는 중… ${Math.round(n)}%`; };
 const vask = a => new Promise(ok => { $('#vaskt').textContent = `GitHub에 같은 배포(${a.tag})의 설치 파일이 이미 있어요${a.date ? ` (${day(a.date)} 올림, ${(a.size/1048576).toFixed(1)}MB)` : ''}. 새 파일로 바꿀까요?`;
   $('#vask').hidden = false; $('#vyes').focus(); const end = v => { $('#vask').hidden = true; ok(v); }; $('#vyes').onclick = () => end(true); $('#vno').onclick = () => end(false); });
-$('#vf').onsubmit = async e => { e.preventDefault(); if (!store?.release) return;
+$('#vf').onsubmit = async e => { e.preventDefault(); if (VER_LOCK || !store?.release) return;
   const v = $('#vv').value.trim(), date = $('#vd').value, notes = $('#vn').value.trim(), required = $('#vreq').checked, test = $('#vtest').checked, post = !test && $('#vpost').checked;
   if (!vfile) return say('#vmsg','설치 파일을 먼저 끌어다 놓아 주세요.', true);
   if (!/^\d+\.\d+(\.\d+)?$/.test(v)) return say('#vmsg','버전은 3.3처럼 숫자와 점으로 적어 주세요.', true);
@@ -1038,6 +1041,7 @@ const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/con
     await api('git/refs/heads/' + br, {method:'PATCH', body:{sha:n.sha, force:false}}); return n.sha; };
   const dlUrl = (tag, name) => `https://github.com/${repo}/releases/download/${tag}/${name}`;
   const release = async (file, item, {onp, ask, test, fast}) => {
+    if (VER_LOCK) throw Object.assign(new Error('lock'), {step:'잠금 확인', ghMsg:'버전업데이트가 잠겨 있습니다.'});
     const tag = 'v' + item.version + (test ? '-test' : ''), name = `MailSsok_Setup_${item.version}.exe`, br = 'upload/' + tag;
     const rel = await step('기존 배포 확인', () => findRel(tag)), old = asset(rel, name);
     if (!good(old, file, item.sha256) || !!rel.draft !== HIDE) {
