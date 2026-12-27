@@ -542,6 +542,7 @@ const DOWNLOAD_URL = '';
 // 다운로드 막기: 메일쏙은 Microsoft Store에서만 배포. false인 동안 홈페이지의 모든 다운로드 버튼이 눌리지 않음
 // (version.json에 설치 파일 주소가 있어도 무시). Store 링크로 바꿀 때 STORE_URL에 주소를 넣으면 그 주소로 연결됨
 const DOWNLOAD_OPEN = false, STORE_URL = '';
+window.dlOpen = DOWNLOAD_OPEN; // 버전업데이트도 이 값을 봄: 다운로드를 막아 둔 동안에는 설치 파일을 초안(비공개)으로만 올림
 const MAIL = 'contact@amarusoft.co.kr';
 const $ = s => document.querySelector(s);
 
@@ -890,7 +891,9 @@ const drawVer = async () => { const d = await getVer(), L = d.latest;
   $('#vcur').replaceChildren(...(L ? [el('b','',`메일쏙 ${L.version}${L.required ? ' (필수)' : ''}`), document.createTextNode(`출시일 ${day(L.date)} · ${L.url ? '설치 파일 연결됨' : '설치 파일 없음'}${L.sha256 ? ' · 지문(SHA-256) ' + L.sha256.slice(0,12) + '…' : ''}`)] : [el('b','','메일쏙 3.1'), document.createTextNode('아직 버전업데이트로 올린 적이 없습니다. 홈페이지에는 기본값 3.1이 보입니다.')]));
   $('#vhist').replaceChildren(...(d.history || []).filter(h => h.version !== L?.version).map(h => { const li = el('li'); li.append(el('b','',`${h.version} · ${day(h.date)}${h.required ? ' · 필수' : ''}`), el('span','',h.notes || '')); return li; }));
   if (!store?.release) { $('#vdrop').classList.add('bad'); $('#vfi').textContent = '설치 파일 올리기는 실제 홈페이지(amarusoft.co.kr)에서만 됩니다.'; $('#vsave').disabled = true; } checkV(); };
-const vurl = (v, test) => `https://github.com/${store?.repo || 'amaruban/homepage'}/releases/download/v${v}${test ? '-test' : ''}/MailSsok_Setup_${v}.exe`;
+// 다운로드를 막아 둔 동안: 설치 파일은 Releases의 초안으로만 올리고 version.json은 바꾸지 않음 (받을 수 없는 파일을 메일쏙 사용자에게 안내하지 않도록)
+const HIDE = !window.dlOpen;
+const vurl = (v, test) => HIDE ? '비공개(초안)로 올라갑니다. 대표님만 볼 수 있어요' : `https://github.com/${store?.repo || 'amaruban/homepage'}/releases/download/v${v}${test ? '-test' : ''}/MailSsok_Setup_${v}.exe`;
 const checkV = () => { const v = $('#vv').value.trim(), ok = /^\d+\.\d+(\.\d+)?$/.test(v), test = $('#vtest').checked; $('#vu').value = ok ? vurl(v, test) : '';
   const old = /이미 더 높은|같은 버전이에요/.test($('#vmsg').textContent);
   if (ok && !test && vcmp(v, curV()) < 0) { say('#vmsg', `이미 더 높은 버전(${curV()})이 있어요. 지금보다 높은 버전만 올릴 수 있습니다.`, true); return false; }
@@ -938,17 +941,17 @@ $('#vf').onsubmit = async e => { e.preventDefault(); if (!store?.release) return
     if (!/^[0-9a-f]{64}$/.test(sha256)) throw Object.assign(new Error('sha'), {step:'파일 확인'});
     item = { version:v, date, url:'', sha256, notes, required };
     item.url = await store.release(vfile, item, {onp:prog, ask:vask, test, fast:!!window.__vfast});
-    if (test) { prog(100); $('#vres').hidden = false; $('#vres').replaceChildren(el('b','','시험 배포 주소'), el('br'), Object.assign(el('a','',item.url), {href:item.url}), el('br'), el('b','','SHA-256 '), el('code','',sha256));
+    if (test) { prog(100); $('#vres').hidden = false; $('#vres').replaceChildren(el('b','',HIDE ? '비공개 배포 (GitHub에 로그인해야 보여요)' : '시험 배포 주소'), el('br'), Object.assign(el('a','',item.url), {href:item.url}), el('br'), el('b','','SHA-256 '), el('code','',sha256));
       say('#vmsg', `시험 올리기 완료! GitHub가 합친 파일을 다시 내려받아 SHA-256이 같은 것까지 확인했어요.\nversion.json과 게시판은 바꾸지 않았어요. 시험 배포는 GitHub의 Releases에서 지워도 됩니다.`); $('#vmsg').classList.add('ok'); }
     else {
-      await step2('version.json 저장', async () => { const prev = await store.readFile(VFILE) || {latest:null, history:[]};
+      if (!HIDE) await step2('version.json 저장', async () => { const prev = await store.readFile(VFILE) || {latest:null, history:[]};
         await store.saveVer({ latest:item, history:[...(prev.latest ? [prev.latest] : []), ...(prev.history || [])].filter(h => h && h.version !== item.version).slice(0,50) }); });
-      saved = true; vdata = null; await getVer(); window.applyVer?.(item);
+      saved = true; vdata = null; await getVer(); if (!HIDE) window.applyVer?.(item);
       if (post) { const tag = tags().find(t => t.ko === '메일쏙');
         try { await store.put({ id:'p'+Date.now(), date, cat:'업데이트', title:`메일쏙 ${v} 업데이트 안내`, body:(required ? '이번 버전은 꼭 업데이트해 주세요.\n\n' : '') + (notes ? notes.split('\n').map(x => x.trim()).filter(Boolean).map(x => '· '+x.replace(/^[-·*•]\s*/,'')).join('\n') + '\n\n' : '') + `Microsoft Store 출시 준비 중입니다.`, ...(tag ? {tags:[tag.id]} : {}) }); }
         catch (err) { prog(100); render(); drawVer(); return say('#vmsg', `${v} 배포는 완료했지만 업데이트 게시판 글은 올리지 못했습니다. 게시판에서 직접 써 주세요. (${why(err)})`, true); } }
       prog(100); render(); drawVer();
-      say('#vmsg', post ? `${v} 배포 완료! 메일쏙 사용자에게 업데이트 안내가 나갑니다.` : `${v} 배포 완료! 홈페이지에 새 버전이 반영됩니다.`); $('#vmsg').classList.add('ok'); }
+      say('#vmsg', HIDE ? `${v} 올리기 완료! 설치 파일은 초안으로 숨겨져 있어서 GitHub에 로그인한 대표님만 볼 수 있어요.\n홈페이지의 버전과 메일쏙 업데이트 안내는 바꾸지 않았어요.${post ? ' 업데이트 게시판에는 안내 글을 올렸어요.' : ''}` : post ? `${v} 배포 완료! 메일쏙 사용자에게 업데이트 안내가 나갑니다.` : `${v} 배포 완료! 홈페이지에 새 버전이 반영됩니다.`); $('#vmsg').classList.add('ok'); }
     vfile = null; $('#vfi').textContent = ''; $('#vfile').value = ''; $('#vv').value = ''; $('#vn').value = ''; $('#vreq').checked = false; $('#vu').value = ''; }
   catch (err) { $('#vprog').hidden = true; $('#vask').hidden = true;
     if (err.cancel) say('#vmsg', '올리기를 취소했어요. 아무것도 바뀌지 않았어요.');
@@ -1023,7 +1026,8 @@ const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/con
   const gitSha = async buf => { const h = new TextEncoder().encode(`blob ${buf.byteLength}\0`), all = new Uint8Array(h.length + buf.byteLength); all.set(h); all.set(new Uint8Array(buf), h.length); return hex(await crypto.subtle.digest('SHA-1', all)); };
   const at = (path, br) => `contents/${path}?ref=${encodeURIComponent(br)}&t=${Date.now()}`;
   const fileAt = async (path, br) => { try { return dec((await api(at(path, br))).content); } catch (err) { if (err.status === 404) return null; throw err; } };
-  const findRel = async tag => { try { return await api('releases/tags/' + encodeURIComponent(tag)); } catch (err) { if (err.status === 404) return null; throw err; } };
+  const findRel = async tag => { const d = (await api('releases?per_page=100&t=' + Date.now())).find(x => x.draft && x.tag_name === tag); if (d) return d; // 초안은 태그 주소로 찾을 수 없어 목록에서 찾음
+    try { return await api('releases/tags/' + encodeURIComponent(tag)); } catch (err) { if (err.status === 404) return null; throw err; } };
   const asset = (rel, name) => rel?.assets?.find(x => x.name === name);
   const good = (a, file, sha) => a && a.state === 'uploaded' && a.size === file.size && (!a.digest || a.digest === 'sha256:' + sha);
   const commitTo = async (br, tree, msg) => { const head = (await api('git/ref/heads/' + br)).object.sha, c = await api('git/commits/' + head);
@@ -1033,8 +1037,8 @@ const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/con
   const release = async (file, item, {onp, ask, test, fast}) => {
     const tag = 'v' + item.version + (test ? '-test' : ''), name = `MailSsok_Setup_${item.version}.exe`, br = 'upload/' + tag;
     const rel = await step('기존 배포 확인', () => findRel(tag)), old = asset(rel, name);
-    if (!good(old, file, item.sha256)) {
-      if (old && !await ask({tag, size:old.size, date:(old.updated_at || '').slice(0,10)})) throw Object.assign(new Error('cancel'), {cancel:true});
+    if (!good(old, file, item.sha256) || !!rel.draft !== HIDE) {
+      if (old && !good(old, file, item.sha256) && !await ask({tag, size:old.size, date:(old.updated_at || '').slice(0,10)})) throw Object.assign(new Error('cancel'), {cancel:true});
       // 1) 임시 브랜치 (있으면 이어서)
       await step('임시 브랜치 만들기', async () => { try { await api('git/ref/heads/' + br); } catch (err) { if (err.status !== 404) throw err;
         await api('git/refs', {body:{ref:'refs/heads/' + br, sha:(await api('git/ref/heads/main')).object.sha}}); } });
@@ -1048,7 +1052,7 @@ const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/con
         await step(`조각 올리기 (${i+1}/${n})`, () => commitTo(br, [{path:`${UP}/${p}`, mode:'100644', type:'blob', sha:blob.sha}], `설치 파일 조각 ${i+1}/${n}`)); onp(base + span); }
       // 3) 목록(manifest)을 올리면 GitHub Actions가 시작됨
       const attempt = String(Date.now());
-      const manifest = {tag, name, version:item.version, sha256:item.sha256, size:file.size, parts, notes:item.notes, required:item.required, test:!!test, attempt};
+      const manifest = {tag, name, version:item.version, sha256:item.sha256, size:file.size, parts, notes:item.notes, required:item.required, test:!!test, draft:HIDE, attempt};
       await step('GitHub에 합치기 요청', () => commitTo(br, [{path:`${UP}/manifest.json`, mode:'100644', type:'blob', content:JSON.stringify(manifest, null, 2) + '\n'}], `메일쏙 ${item.version} 합치기 요청`));
       // 4) 결과 기다리기
       onp(82, 'merge'); const t0 = Date.now(); let seen = false;
@@ -1060,12 +1064,13 @@ const gh = (repo,tok) => { const url = `https://api.github.com/repos/${repo}/con
         onp(Math.min(97, 82 + sec/12), 'merge', sec);
         if (!seen && sec > 240) throw Object.assign(new Error('actions'), {step:'GitHub에서 합치기', actions:true});
         if (sec > 1500) throw Object.assign(new Error('timeout'), {step:'GitHub에서 합치기', timeout:true}); }
-      const a = asset(await step('배포 파일 확인', () => findRel(tag)), name);
+      const now = await step('배포 파일 확인', () => findRel(tag)), a = asset(now, name);
+      if (HIDE && now && !now.draft) throw Object.assign(new Error('public'), {step:'배포 파일 확인', ghMsg:'설치 파일이 초안으로 숨겨지지 않았습니다. GitHub의 Releases를 확인해 주세요.'});
       if (!good(a, file, item.sha256)) throw Object.assign(new Error('asset'), {step:'배포 파일 확인', ghMsg:a ? `배포에 있는 파일이 올린 파일과 다릅니다 (${a.size} bytes${a.digest ? ', ' + a.digest : ''}).` : '배포에서 설치 파일을 찾지 못했습니다.'});
     }
     // 5) 임시 브랜치 지우기 (실패해도 배포에는 영향 없음)
     try { await api('git/refs/heads/' + br, {method:'DELETE'}); } catch {}
-    return dlUrl(tag, name); };
+    return HIDE ? `https://github.com/${repo}/releases` : dlUrl(tag, name); };
   // 첨부파일: 저장소의 files/글번호/ 폴더에 올림 → 홈페이지 주소로 바로 내려받을 수 있음
   const saveFile = async (path, file) => { const content = await b64(file); await call(furl(path), {method:'PUT', body:JSON.stringify({message:'첨부파일: '+file.name, content})}); };
   return { done:'발행했습니다. 방문자에게는 보통 몇 분 안에 보입니다.', repo, read, readFile, saveVer, saveJson, release, saveFile, put:p => write(L => [p,...L.filter(x => x.id!==p.id)], '게시글: '+p.title), del:id => write(L => L.filter(x => x.id!==id), '게시글 삭제'),
