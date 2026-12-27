@@ -1,0 +1,35 @@
+# 배포(Release)를 초안으로 돌려 숨김. 설치 파일과 태그는 지우지 않음.
+# 직접 실행할 때만 움직임: Actions > 배포 숨기기 > Run workflow
+name: 배포 숨기기
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 초안으로 돌릴 배포
+        required: true
+        type: choice
+        options: [v3.5-test, v3.5, v3.7]
+permissions:
+  contents: write
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: 초안으로 돌리고 파일과 태그 확인
+        run: |
+          set -euo pipefail
+          id=$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq .id)
+          files() { gh api "repos/$GH_REPO/releases/$id" --jq '[.assets[] | "\(.name) \(.size) \(.digest)"] | sort | join(", ")'; }
+          tagsha() { gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha; }
+          before=$(files); sha=$(tagsha)
+          test -n "$before"
+          gh api -X PATCH "repos/$GH_REPO/releases/$id" -F draft=true --silent
+          after=$(files)
+          test "$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)" = true
+          test "$before" = "$after"
+          test "$sha" = "$(tagsha)"
+          echo "$TAG: 초안으로 바뀜. 파일 그대로: $after / 태그 그대로: $sha" | tee -a "$GITHUB_STEP_SUMMARY"
