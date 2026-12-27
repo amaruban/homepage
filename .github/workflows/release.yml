@@ -53,6 +53,8 @@ jobs:
           SHA=$(jq -r '.sha256 // ""' "$M")
           SIZE=$(jq -r '.size // 0' "$M")
           TEST=$(jq -r '.test // false' "$M")
+          # 초안(비공개)이 기본. manifest.json에 draft:false가 적혀 있을 때만 공개
+          DRAFT=$(jq -r 'if .draft == false then "false" else "true" end' "$M")
 
           [[ "$ATTEMPT" =~ ^[0-9]{6,20}$ ]] || fail "manifest.json의 attempt 값이 올바르지 않습니다."
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || fail "버전이 올바르지 않습니다: $VERSION"
@@ -88,12 +90,13 @@ jobs:
           } > notes.md
 
           if gh release view "$TAG" >/dev/null 2>&1; then
+            if [[ "$DRAFT" == "true" ]]; then gh release edit "$TAG" --draft=true; fi
             gh release upload "$TAG" "$OUT" --clobber
-            gh release edit "$TAG" --notes-file notes.md
+            gh release edit "$TAG" --notes-file notes.md --draft="$DRAFT"
           else
             TITLE="메일쏙 $VERSION"; EXTRA=()
             if [[ "$TEST" == "true" ]]; then TITLE="$TITLE (시험)"; EXTRA=(--prerelease); fi
-            gh release create "$TAG" "$OUT" --title "$TITLE" --notes-file notes.md --target main "${EXTRA[@]}"
+            gh release create "$TAG" "$OUT" --title "$TITLE" --notes-file notes.md --target main --draft="$DRAFT" "${EXTRA[@]}"
           fi
 
           # 실제로 내려받아 한 번 더 확인
@@ -101,6 +104,8 @@ jobs:
           gh release download "$TAG" --pattern "$NAME" --dir verify
           DL=$(sha256sum "verify/$NAME" | cut -d' ' -f1)
           [[ "$DL" == "$SHA" ]] || fail "배포에서 내려받은 파일의 SHA-256이 다릅니다."
+
+          [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == "$DRAFT" ]] || fail "배포의 공개 상태가 요청과 다릅니다. Releases를 확인해 주세요."
 
           status done "" "$SHA"
           echo "배포 완료: $TAG / $NAME / $SHA"
