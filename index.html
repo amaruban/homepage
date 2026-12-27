@@ -886,6 +886,9 @@ let vdata = null, vfile = null;
 const SITE = 'https://amarusoft.co.kr', VFILE = 'version.json', NAMEV = /^MailSsok_Setup_(\d+\.\d+(?:\.\d+)?)\.exe$/i, MAXB = 200*1024*1024;
 const vcmp = (a,b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i]||0) - (y[i]||0); if (d) return Math.sign(d); } return 0; };
 const curV = () => vdata?.latest?.version || '3.1';
+// 번호를 0.1부터 새로 시작함: 2.0~3.7.2는 예전 번호라 새 번호를 막지 않음 (메일쏙 ReleaseHistory.cs의 IsOldNumber와 같은 기준, numbering:2면 새 번호)
+const oldNum = (v, n) => String(n ?? '') !== '2' && vcmp(v,'2.0') >= 0 && vcmp(v,'3.7.2') <= 0;
+const newStart = v => oldNum(curV(), vdata?.latest?.numbering) && !oldNum(v);
 const getVer = async () => { if (vdata) return vdata; try { if (store?.readFile) vdata = await store.readFile(VFILE); else if (extra._version) vdata = extra._version.data; else { const r = await fetch(VFILE+'?t='+Date.now(), {cache:'no-store'}); vdata = r.ok ? await r.json() : null; } } catch { vdata = null; } return vdata ||= { latest:null, history:[] }; };
 const drawVer = async () => { const d = await getVer(), L = d.latest;
   $('#vcur').replaceChildren(...(L ? [el('b','',`메일쏙 ${L.version}${L.required ? ' (필수)' : ''}`), document.createTextNode(`출시일 ${day(L.date)} · ${L.url ? '설치 파일 연결됨' : '설치 파일 없음'}${L.sha256 ? ' · 지문(SHA-256) ' + L.sha256.slice(0,12) + '…' : ''}`)] : [el('b','','메일쏙 3.1'), document.createTextNode('아직 버전업데이트로 올린 적이 없습니다. 홈페이지에는 기본값 3.1이 보입니다.')]));
@@ -896,7 +899,7 @@ const HIDE = !window.dlOpen;
 const vurl = (v, test) => HIDE ? '비공개(초안)로 올라갑니다. 대표님만 볼 수 있어요' : `https://github.com/${store?.repo || 'amaruban/homepage'}/releases/download/v${v}${test ? '-test' : ''}/MailSsok_Setup_${v}.exe`;
 const checkV = () => { const v = $('#vv').value.trim(), ok = /^\d+\.\d+(\.\d+)?$/.test(v), test = $('#vtest').checked; $('#vu').value = ok ? vurl(v, test) : '';
   const old = /이미 더 높은|같은 버전이에요/.test($('#vmsg').textContent);
-  if (ok && !test && vcmp(v, curV()) < 0) { say('#vmsg', `이미 더 높은 버전(${curV()})이 있어요. 지금보다 높은 버전만 올릴 수 있습니다.`, true); return false; }
+  if (ok && !test && !newStart(v) && vcmp(v, curV()) < 0) { say('#vmsg', `이미 더 높은 버전(${curV()})이 있어요. 지금보다 높은 버전만 올릴 수 있습니다.`, true); return false; }
   if (ok && !test && vcmp(v, curV()) === 0 && vdata?.latest) { say('#vmsg', `지금 홈페이지와 같은 버전이에요. [저장]하면 GitHub의 기존 파일을 바꿀지 먼저 물어봐요.`); return true; }
   if (old) say('#vmsg',''); return true; };
 $('#vtest').addEventListener('change', () => { $('#vpost').disabled = $('#vtest').checked; checkV(); });
