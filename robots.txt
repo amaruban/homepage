@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://amarusoft.co.kr/sitemap.xml
+#DaumWebMasterTool:578bdabcd075df8e209f56617012a75fcca2bed5eafab70616b57f5b0f17cd64:i3Hu0ijEVrd9Rc8kwQ372g==
