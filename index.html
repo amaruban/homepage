@@ -223,7 +223,9 @@ document.documentElement.classList.add('js');
     <li><b>다른 PC로 옮기기</b><span>계정과 설정, 알림 기록을 암호를 건 파일 하나로 저장해 다른 PC에서 불러옵니다.</span></li>
     <li><b>내 PC에만 저장</b><span>앱 비밀번호와 예약 메일은 Windows 기능으로 암호화해 이 PC에만 두고, 메일 내용을 회사 서버로 보내지 않습니다.</span></li>
   </ul>
+  <p class="mpv"><a href="/mailssok/privacy/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg><span>메일쏙 개인정보처리방침</span></a></p>
 </div></div></section>
+<style>.mpv{margin:48px 0 0;text-align:center}.mpv a{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 24px;background:var(--bg);border:1.5px solid light-dark(#c9a98f,#7a5a48);border-radius:12px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}.mpv a:hover{background:var(--soft)}</style>
 
 <style>
 .idlg{width:min(880px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgb(40 10 0/.35);overflow:auto;overscroll-behavior:contain}
@@ -1118,7 +1120,7 @@ const text = n => { if (n.data === n.__en || n.parentElement?.closest(SKIP)) ret
 const attrs = e => { if (e.closest(SKIP)) return; for (const a of ATTR) { const v = e.getAttribute(a); if (!v || e.__at?.[a]?.[1] === v) continue; const x = tr(v); if (x !== null) { (e.__at ||= {})[a] = [v,x]; e.setAttribute(a,x); } } };
 const walk = (n,f,g) => { if (n.nodeType === 3) return f(n); if (n.nodeType !== 1) return; g(n); const w = document.createTreeWalker(n, 5); while (w.nextNode()) w.currentNode.nodeType === 3 ? f(w.currentNode) : g(w.currentNode); };
 const ob = new MutationObserver(L => { for (const m of L) { if (m.type === 'childList') m.addedNodes.forEach(n => n.isConnected && walk(n,text,attrs)); else if (m.type === 'characterData') text(m.target); else attrs(m.target); } });
-const load = () => E ? Promise.resolve() : new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'en.js?v=19'; s.onload = () => { E = window.SITE_EN; rules = E.r.map(([a,b]) => [new RegExp(a),b]); E ? ok() : no(); }; s.onerror = no; document.head.append(s); });
+const load = () => E ? Promise.resolve() : new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'en.js?v=20'; s.onload = () => { E = window.SITE_EN; rules = E.r.map(([a,b]) => [new RegExp(a),b]); E ? ok() : no(); }; s.onerror = no; document.head.append(s); });
 const set = async (l, save) => {
   if (l === 'en') { try { await load(); } catch { root.classList.remove('lw'); return; } }
   if ((l === 'en') !== on) { on = l === 'en'; root.lang = l; ob.disconnect();

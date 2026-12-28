@@ -208,6 +208,7 @@ window.SITE_EN = {
   "복사하지 못했습니다. contact@amarusoft.co.kr로 직접 보내 주세요.": "Could not copy. Please email contact@amarusoft.co.kr.",
   "이용약관": "Terms of Use",
   "개인정보처리방침": "Privacy Policy",
+  "메일쏙 개인정보처리방침": "MailSsok Privacy Policy",
   "관리자": "Admin",
   "아마루소프트 (amarusoft) · 대표 이진무 · 사업자등록번호 101-25-94411": "amarusoft (아마루소프트) · Representative: Leejinmoo · Business registration no. 101-25-94411",
   "메일쏙은 네이버, 카카오, Google과 제휴하거나 그 회사들이 보증하는 프로그램이 아닙니다. 각 회사의 이름과 상표는 해당 회사의 것입니다.": "MailSsok is not affiliated with or endorsed by Naver, Kakao or Google. Their names and trademarks belong to their respective owners.",
