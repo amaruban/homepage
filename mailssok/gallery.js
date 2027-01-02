@@ -13,7 +13,7 @@
     <div class="ms-strip">
       ${names.map((name, i) => `
         <button type="button" aria-haspopup="dialog">
-          <img loading="lazy" width="1920" height="1080" src="img/mailssok-screens/0${i+1}.png" alt="">
+          <img loading="lazy" width="3840" height="2160" src="img/mailssok-screens/0${i+1}.png?v=2" alt="">
           <span>${name}</span>
         </button>`).join('')}
     </div>
@@ -24,7 +24,7 @@
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
         </button>
       </div>
-      <a target="_blank" rel="noopener" aria-label="원본 이미지 새 탭에서 열기" title="원본 이미지 새 탭에서 열기"><img alt="" width="1920" height="1080"></a>
+      <a target="_blank" rel="noopener" aria-label="원본 이미지 새 탭에서 열기" title="원본 이미지 새 탭에서 열기"><img alt="" width="3840" height="2160"></a>
       <button type="button" class="ms-prev" aria-label="이전 이미지">${arrow}</button>
       <button type="button" class="ms-next" aria-label="다음 이미지">${arrow}</button>
     </dialog>`;
