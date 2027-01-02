@@ -104,6 +104,12 @@ html:has(.ms-viewer[open]) { overflow: hidden }
   background: transparent;
   color: white;
 }
+/* 화살표를 연속 클릭할 때 원본 이미지까지 선택되는 현상 방지 */
+.ms-viewer, .ms-viewer * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ms-viewer button svg { pointer-events: none }
 .ms-viewer[open] { display: grid; place-items: center }
 .ms-viewer::backdrop { background: rgba(16,12,10,.83); backdrop-filter: blur(4px) }
 .ms-viewer a { width: var(--frame); cursor: zoom-in; touch-action: pan-y pinch-zoom }
