@@ -90,7 +90,7 @@ document.documentElement.classList.add('js');
 @font-face{font-family:'SUIT Pro';src:url(img/font/suit-heavy-pro.woff2) format('woff2');font-weight:900;font-display:swap}
 @font-face{font-family:'SUIT Hero';src:url(img/font/suit-heavy-hero.woff2) format('woff2');font-weight:900;font-display:swap}
 .hero h1{font-family:'SUIT Hero',Pretendard,sans-serif;font-size:clamp(42px,4.6vw,68px);font-weight:900;letter-spacing:-.035em;line-height:1.1;color:#1f1208}.hero h1 .hl{color:#d1244c}
-.hero .cta{flex-wrap:nowrap}.hero .cta .btn{flex:0 0 auto;white-space:nowrap;padding-inline:20px}@media(max-width:480px){.hero .cta .btn{flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;white-space:normal;line-height:1.25;text-align:center}}.hero .id{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-weight:800;font-size:22px;line-height:1.3}.hero .id img{width:68px;filter:drop-shadow(0 8px 12px #9e350355)}.hero .id small{display:block;font-size:15px;font-weight:600}
+.ctas{display:inline-grid;gap:12px;max-width:100%}.btn.ic{gap:9px}.btn.ic svg{flex:none}.btn.sto{background:#1c1c1c}.btn.sto:hover{background:#383838}.btn.sto{justify-self:start;min-width:244px;padding:0 16px;gap:10px;white-space:nowrap}@media(max-width:480px){.ctas{display:grid}}.hero .cta{flex-wrap:nowrap}.hero .cta .btn{flex:0 0 auto;white-space:nowrap;padding-inline:20px}@media(min-width:481px){html[lang=en] .hero .cta .btn{padding-inline:12px;font-size:15px}}@media(max-width:480px){.hero .cta .btn{flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;white-space:normal;line-height:1.25;text-align:center}}.hero .id{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-weight:800;font-size:22px;line-height:1.3}.hero .id img{width:68px;filter:drop-shadow(0 8px 12px #9e350355)}.hero .id small{display:block;font-size:15px;font-weight:600}
 .hero p.s{margin:22px 0 30px;font-size:19px;max-width:24em;color:#4a2a17}.cta{display:flex;flex-wrap:wrap;gap:12px}.hero .fine{margin-top:16px;font-size:14.5px;font-weight:600;color:#5a3520}
 .card{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 13px;text-align:left;padding:14px 16px 14px 20px;border:1px solid #e2e8f0;border-radius:12px;background:linear-gradient(90deg,var(--t),#fbfcfd 42%);box-shadow:0 8px 20px #5b2a0c2e;overflow:hidden;animation:in .45s cubic-bezier(.2,.9,.3,1) backwards}
 .card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--c)}.card img{width:44px;grid-row:span 2;border-radius:10px}.card b{font-size:16px;line-height:1.35;color:#0f172a}.card time{font-size:13px;font-weight:500;color:#64748b;margin-left:6px}.card span{font-size:14.5px;line-height:1.4;color:#475569}.card:hover{box-shadow:0 10px 26px #5b2a0c55}.card.read{opacity:.72}
@@ -151,7 +151,7 @@ document.documentElement.classList.add('js');
     <div class="id"><img src="img/mailssok.png" alt="메일쏙 아이콘"><span>메일쏙 MailSsok<small>Windows용 통합 메일 프로그램</small></span></div>
     <h1>모든 메일,<br><span class="hl">쏙</span> 모아드려요.</h1>
     <p class="s">새 메일 알림부터 답장, 예약발송까지 한곳에서 끝내세요.</p>
-    <div class="cta"><button class="btn" type="button" id="openinst" aria-haspopup="dialog">다운로드·설치 안내</button><a class="btn alt off" id="windl" data-stat="c_mailssok_dl" role="link" aria-disabled="true" title="Microsoft Store에서 출시 예정이에요">출시 준비 중</a></div>
+    <div class="ctas"><div class="cta"><button class="btn" type="button" id="openinst" aria-haspopup="dialog">다운로드·설치 안내</button><a class="btn alt ic" id="windl" data-stat="c_mailssok_dl" href="https://get.microsoft.com/installer/download/9PNXL4NSPBTG"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span>Windows용 다운로드</span></a></div><a class="btn ic sto" id="storedl" data-stat="c_mailssok_dl" href="https://apps.microsoft.com/detail/9pnxl4nspbtg" target="_blank" rel="noopener"><svg viewBox="0 0 36 36" width="27" height="27" aria-hidden="true"><path d="M12 9V6.6C12 5 13.2 4 14.7 4h6.6C22.8 4 24 5 24 6.6V9" fill="none" stroke="#35b6f2" stroke-width="2.6"/><path d="M3 9h30v19a4.5 4.5 0 0 1-4.5 4.5h-21A4.5 4.5 0 0 1 3 28z" fill="#fff"/><path d="M11.4 13.8h6.1v6.1h-6.1z" fill="#f25022"/><path d="M18.5 13.8h6.1v6.1h-6.1z" fill="#7fba00"/><path d="M11.4 20.9h6.1V27h-6.1z" fill="#00a4ef"/><path d="M18.5 20.9h6.1V27h-6.1z" fill="#ffb900"/></svg><span>Microsoft Store에서 받기</span></a></div>
     <p class="fine">네이버 메일 · Gmail · 카카오 메일 연동 · 무료</p>
   </div>
   <div class="mon" role="group" aria-label="메일쏙 사용 예시">
@@ -209,15 +209,14 @@ document.documentElement.classList.add('js');
   <div class="hd"><h2 id="insth">설치하고 계정만 연결하면 됩니다</h2><button class="x" type="button" id="instx" aria-label="닫기">×</button></div>
   <div class="bd2">
   <ol class="steps">
-    <li><h3>설치 파일 실행</h3><p>내려받은 설치 파일을 실행하고 안내에 따라 설치합니다. 바탕화면 아이콘도 함께 만들어집니다.</p></li>
+    <li><h3>메일쏙 설치</h3><p>[Windows용 다운로드]로 받은 파일을 열거나, Microsoft Store에서 받아 설치합니다. 바탕화면 아이콘은 처음 실행할 때 만들지 물어봅니다.</p></li>
     <li><h3>약관 동의</h3><p>처음 실행할 때 한 번만 이용약관과 개인정보처리방침에 동의합니다.</p></li>
     <li><h3>앱 비밀번호 연결</h3><p>로그인 화면의 비밀번호 생성 버튼을 누르면 사진 안내창이 순서대로 알려 주고, 복사하면 바로 연결됩니다.</p></li>
     <li><h3>알림 시작</h3><p>창을 닫아도 작업 표시줄 트레이에서 계속 새 메일을 확인합니다.</p></li>
   </ol>
-  <div class="get"><img src="img/mailssok.png" alt="" width="64"><div><b>메일쏙 <span class="ver" data-raw>3.1</span> Free</b><p id="dlnote">Windows 10/11 · 개인과 업무용 모두 무료 · 프로그램 아래쪽에 광고가 표시됩니다</p></div><a class="btn off" id="dl" data-stat="c_mailssok_dl" role="link" aria-disabled="true">Microsoft Store 출시 준비 중</a></div>
+  <div class="get"><img src="img/mailssok.png" alt="" width="64"><div><b>메일쏙 <span class="ver" data-raw>1.0</span> Free</b><p id="dlnote">Windows 10/11 · 개인과 업무용 모두 무료 · 프로그램 아래쪽에 광고가 표시됩니다</p></div><a class="btn off" id="dl" data-stat="c_mailssok_dl" role="link" aria-disabled="true">Microsoft Store 출시 준비 중</a></div>
   <div class="qa">
     <details><summary>계정을 연결하려면 무엇이 필요한가요?</summary><ul><li><b>네이버</b> 2단계 인증, 애플리케이션 비밀번호, 메일 환경설정의 IMAP/SMTP 사용</li><li><b>Gmail</b> 2단계 인증, 앱 비밀번호 16자리</li><li><b>카카오 메일</b> 2단계 인증, IMAP/SMTP 사용, 앱 비밀번호</li></ul></details>
-    <details><summary>‘Windows의 PC 보호’ 창이 뜹니다</summary><p>아직 코드 서명이 없는 프로그램이라 나타나는 안내입니다. 아마루소프트가 안내한 곳에서 받은 파일이 맞는지 확인한 뒤 ‘추가 정보’, ‘실행’을 차례로 누르세요.</p></details>
     <details><summary>‘WebView2 런타임’ 설치 안내가 뜹니다</summary><p>메일 본문을 보여 주는 Microsoft 구성 요소입니다. ‘예’를 누르면 Microsoft 공식 설치 파일을 내려받습니다. Windows 10/11 대부분에는 이미 설치돼 있습니다.</p></details>
     <details><summary>새 메일은 얼마나 자주 확인하나요?</summary><p>기본은 5분마다이고 설정에서 1분까지 줄일 수 있습니다. 메일 회사 서버나 인터넷 상태에 따라 알림이 늦을 수 있으니 중요한 메일은 메일 사이트에서도 확인해 주세요.</p></details>
     <details><summary>Mac에서도 쓸 수 있나요?</summary><p>메일쏙은 Windows 10/11 전용입니다.</p></details>
@@ -240,7 +239,7 @@ footer.ft{color-scheme:light;padding:52px max(5vw,16px) 56px;background:#eceef1;
 const DOWNLOAD_URL = '';
 // 다운로드 막기: 메일쏙은 Microsoft Store에서만 배포. false인 동안 홈페이지의 모든 다운로드 버튼이 눌리지 않음
 // (version.json에 설치 파일 주소가 있어도 무시). Store 링크로 바꿀 때 STORE_URL에 주소를 넣으면 그 주소로 연결됨
-const DOWNLOAD_OPEN = false, STORE_URL = '';
+const DOWNLOAD_OPEN = false, STORE_URL = 'https://apps.microsoft.com/detail/9pnxl4nspbtg';
 window.dlOpen = DOWNLOAD_OPEN; // 버전업데이트도 이 값을 봄: 다운로드를 막아 둔 동안에는 설치 파일을 초안(비공개)으로만 올림
 const $ = s => document.querySelector(s);
 
@@ -355,13 +354,13 @@ $('#instx').onclick = () => inst.close();
 inst.addEventListener('click', e => { if (e.target === inst) inst.close(); else if (e.target.closest('a')) inst.close(); });
 inst.addEventListener('close', () => { if ($('#mailssok').classList.contains('on')) $('#openinst').focus({preventScroll:true}); });
 // 버전과 설치 파일 주소: 관리자 [버전업데이트]가 저장한 version.json을 읽어 반영 (없으면 위 기본값)
-let VER = { version:'3.1', url:DOWNLOAD_URL };
+let VER = { version:'1.0', url:DOWNLOAD_URL };
 const applyVer = v => { if (v && /^\d+(\.\d+)+$/.test(v.version || '')) VER = { version:v.version, url:v.url || '' };
   document.querySelectorAll('.ver').forEach(e => e.textContent = VER.version);
-  const d = $('#dl'), w = $('#windl'), both = [d, w];
+  const d = $('#dl'), w = $('#windl'), both = [d];
   if (!DOWNLOAD_OPEN) { // 다운로드 막음: 주소 없음, 눌러도 아무 일 없음
     both.forEach(e => { e.removeAttribute('href'); delete e.dataset.topic; e.classList.add('off'); e.setAttribute('aria-disabled','true'); e.setAttribute('role','link');
-      e.textContent = STORE_URL ? 'Microsoft Store에서 받기' : e === w ? '출시 준비 중' : 'Microsoft Store 출시 준비 중'; if (!STORE_URL) e.title = 'Microsoft Store에서 출시 예정이에요'; if (STORE_URL) { e.href = STORE_URL; e.classList.remove('off'); e.removeAttribute('aria-disabled'); e.removeAttribute('role'); e.target = '_blank'; e.rel = 'noopener'; } });
+      e.textContent = STORE_URL ? 'Microsoft Store에서 받기' : e === w ? '출시 준비 중' : 'Microsoft Store 출시 준비 중'; if (!STORE_URL) e.title = 'Microsoft Store에서 출시 예정이에요'; if (STORE_URL) { e.href = STORE_URL; e.removeAttribute('title'); e.classList.remove('off'); e.removeAttribute('aria-disabled'); e.removeAttribute('role'); e.target = '_blank'; e.rel = 'noopener'; } });
     return; }
   both.forEach(e => { e.classList.remove('off'); e.removeAttribute('aria-disabled'); e.removeAttribute('role'); });
 
@@ -383,7 +382,7 @@ const text = n => { if (n.data === n.__en || n.parentElement?.closest(SKIP)) ret
 const attrs = e => { if (e.closest(SKIP)) return; for (const a of ATTR) { const v = e.getAttribute(a); if (!v || e.__at?.[a]?.[1] === v) continue; const x = tr(v); if (x !== null) { (e.__at ||= {})[a] = [v,x]; e.setAttribute(a,x); } } };
 const walk = (n,f,g) => { if (n.nodeType === 3) return f(n); if (n.nodeType !== 1) return; g(n); const w = document.createTreeWalker(n, 5); while (w.nextNode()) w.currentNode.nodeType === 3 ? f(w.currentNode) : g(w.currentNode); };
 const ob = new MutationObserver(L => { for (const m of L) { if (m.type === 'childList') m.addedNodes.forEach(n => n.isConnected && walk(n,text,attrs)); else if (m.type === 'characterData') text(m.target); else attrs(m.target); } });
-const load = () => E ? Promise.resolve() : new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'en.js?v=20'; s.onload = () => { E = window.SITE_EN; rules = E.r.map(([a,b]) => [new RegExp(a),b]); E ? ok() : no(); }; s.onerror = no; document.head.append(s); });
+const load = () => E ? Promise.resolve() : new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'en.js?v=21'; s.onload = () => { E = window.SITE_EN; rules = E.r.map(([a,b]) => [new RegExp(a),b]); E ? ok() : no(); }; s.onerror = no; document.head.append(s); });
 const set = async (l, save) => {
   if (l === 'en') { try { await load(); } catch { root.classList.remove('lw'); return; } }
   if ((l === 'en') !== on) { on = l === 'en'; root.lang = l; ob.disconnect();
