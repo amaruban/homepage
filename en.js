@@ -377,6 +377,8 @@ window.SITE_EN = {
   "버전업데이트": "Version update",
   "Microsoft Store 출시 준비 중": "Coming soon to Microsoft Store",
   "Microsoft Store에서 받기": "Get it from Microsoft Store",
+  "메일쏙 설치": "Install MailSsok",
+  "[Windows용 다운로드]로 받은 파일을 열거나, Microsoft Store에서 받아 설치합니다. 바탕화면 아이콘은 처음 실행할 때 만들지 물어봅니다.": "Open the file from “Download for Windows”, or get it from Microsoft Store. MailSsok asks about a desktop icon the first time you open it.",
   "출시 준비 중": "Coming soon",
   "Microsoft Store에서 출시 예정이에요": "Coming soon to Microsoft Store",
   "플러스 출시 알림 신청": "Notify me about Plus",
